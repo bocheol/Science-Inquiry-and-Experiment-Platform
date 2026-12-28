@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>판 경계 실험실 · 월요일 통합과학</title><meta name="description" content="판을 움직여 지형과 진원 분포를 비교하고, 판 경계 추리 미션에 도전하세요."><meta name="theme-color" content="#007769"><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html{--ink:#112e47;--teal:#007769;--line:#d3e1eb;--muted:#4f667c;--soft:#e8f8f4;color:var(--ink);font:15px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#f1f5f8;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}body,h1,h2,h3,p,ol{margin:0}button,a,input{font:inherit;letter-spacing:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,.plain,.solid{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 13px;border-radius:11px;border:1px solid transparent;background:transparent;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}button:disabled{cursor:default}button:not(:disabled):active{transform:translateY(1px)}:focus-visible{outline:3px solid #1266b0;outline-offset:2px}[hidden]{display:none!important}.ico{display:block;flex:none}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1384px;margin:auto;padding-inline:clamp(14px,2vw,32px)}.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:63px;gap:12px}#home{padding:0;gap:12px;justify-self:start;font-size:21px;font-weight:850;letter-spacing:-.065em}nav,.tools,.topic,.views,.scenetop,.ctrl,.layers,.key,.below,.below>span:first-child,.cardtitle,.modalHead,.missionHead,.missionLinks,.dots,.btnRow{display:flex;align-items:center}nav{gap:15px;align-self:stretch}nav button{border-radius:0;position:relative;padding:0 16px;color:var(--muted);font-size:16px;height:100%;gap:9px}nav button[aria-current]{color:var(--teal)}nav [aria-current]:after{content:"";position:absolute;height:3px;border-radius:5px;background:var(--teal);bottom:-1px;left:0;right:0}#score{font-size:13px;background:#eaf0f5;padding:1px 9px;border-radius:40px;color:#425f75;font-variant-numeric:tabular-nums}.tools{justify-content:end;gap:3px;color:#405a72}.tools button,#close{padding:0 10px;min-width:44px}.tools span{font-size:14px}main{margin-top:13px;margin-bottom:16px}.panel{border:1px solid var(--line);background:white;border-radius:20px;box-shadow:0 3px 9px #29486108;min-width:0}.big{overflow:hidden;align-self:start}#lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(256px,24vw,325px);gap:10px 18px;align-items:stretch}.scenetop,.layers,.ctrl{padding:10px 16px;gap:10px}.scenetop,.below,.cardtitle,.modalHead,.missionHead,.slider label{justify-content:space-between}.topic{gap:9px;flex-wrap:wrap}h1{font-size:clamp(17px,1.7vw,23px);font-weight:800;line-height:1.29;letter-spacing:-.065em}#place{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#536a81}#place .ico{width:16px}.views{padding:4px;border-radius:13px;background:#eaf0f4}.views button{gap:6px;min-height:36px;border-radius:9px;color:var(--muted);padding-inline:11px}.views button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #2342591c}.world{background:linear-gradient(180deg,#a3deff,#e2f3fc 79%,#edf6fa);position:relative;overflow:hidden}canvas{width:100%;height:auto;aspect-ratio:1000/540;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}canvas:active{cursor:grabbing}.key{height:36px;justify-content:center;gap:17px;color:#284861;font-size:13px;font-weight:650}.key[hidden]{visibility:hidden;display:flex!important}.key span{display:flex;align-items:center;gap:6px}em{width:13px;height:13px;display:inline-block;border-radius:50%;border:1px solid #31475e99}em.shallow{background:#ffe15a}em.mid{background:#44e2f6}em.deep{background:#e39aff}.layers{flex-wrap:wrap;border-bottom:1px solid var(--line);gap:8px}.plain,.ctrl button:not(.solid),[data-layer]{border-color:var(--line);background:#fff;color:#36536e}.layers button{min-height:42px;font-size:14px;padding:0 11px}.layers [aria-pressed=true]{color:#007164;background:#eaf9f5;border-color:#9bded2}.layers [data-layer]:before{content:'';border:1.5px solid #879fae;border-radius:5px;box-sizing:border-box;width:17px;height:17px;color:white;font-size:13px;line-height:15px;font-weight:900}.layers [data-layer][aria-pressed=true]:before{content:'✓';border-color:var(--teal);background:var(--teal)}#flip{margin-left:auto}.ctrl{padding-block:12px;gap:8px}.solid{color:white;background:var(--teal);border:1px solid var(--teal)}#play{min-width:120px;min-height:50px;font-size:16px}.slider{flex:1;min-width:0;margin-inline:8px}.slider label{display:flex;align-items:center;color:#345069;font-size:13px;font-weight:700}.slider output{color:var(--teal);font-size:15px;font-variant-numeric:tabular-nums}input[type=range]{margin:0;width:100%;height:30px;display:block;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;accent-color:var(--teal);touch-action:pan-y}input::-webkit-slider-runnable-track{height:8px;border-radius:10px;background:linear-gradient(to right,#079985 var(--fill,60%),#dce7ee var(--fill,60%))}input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--teal);box-shadow:0 1px 4px #194c5d70;border:3px solid #fff}input::-moz-range-track{height:8px;background:#dce7ee;border-radius:8px}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--teal);border:3px solid white}input::-moz-range-progress{height:8px;border-radius:12px;background:var(--teal)}#again,#speed{min-width:44px;padding:0 9px}.side{padding:16px;display:flex;flex-direction:column;gap:11px}h2{font-size:18px;letter-spacing:-.06em}#types{display:grid;grid-template-rows:repeat(5,1fr);gap:8px;flex:1}.type{justify-content:flex-start;min-width:0;white-space:normal;background:white;color:var(--ink);padding:10px 9px;border:1px solid var(--line);gap:11px;border-radius:14px;text-align:left}.type b,.type small{display:block}.type b{font-size:15.5px;font-weight:750;letter-spacing:-.055em}.type small{font-size:13px;margin-top:3px;color:var(--muted);font-weight:600}.mini{border-radius:8px;flex:none;width:clamp(44px,5vw,65px);height:auto}.type>.ico{margin-left:auto;width:18px;visibility:hidden}.type[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal);color:var(--teal);background:var(--soft);border-color:var(--teal)}.type[aria-pressed=true] .ico{visibility:visible}.observe{padding:13px;background:#eef4fa;border-radius:15px}.observe h3{display:flex;align-items:center;color:#235f90;gap:6px;font-size:14px}.observe p{margin:7px 0 12px;font-size:15px;font-weight:650}.observe .plain{width:100%;color:#205884;border-color:#c9dcec}.below{grid-column:1/-1;font-size:13px;gap:6px;color:var(--muted)}.below>span{gap:6px}.missionHead{gap:15px;padding:10px 0 19px;flex-wrap:wrap}.missionHead h1{display:flex;align-items:center;gap:14px;font-size:23px}.missionHead h1>span,.cardtitle span{font-size:14px;padding:6px 11px;border-radius:10px;background:#dff5ef;color:#05685e;white-space:nowrap;letter-spacing:-.02em}.dots{gap:7px}.dots button{width:44px;height:44px;border-radius:50%;background:white;border-color:var(--line);color:var(--muted);padding:0}.dots .done{background:var(--soft);color:var(--teal)}.dots .here{background:var(--teal);color:white}.missionLayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:17px}.plot,.quiz,.review{padding:clamp(17px,2.1vw,33px)}.cardtitle{font-size:17px;gap:6px}.cardtitle span{background:#eef3f8;color:#50687e;font-size:13px}.plotdata{display:block;width:100%;margin:17px auto;max-width:710px}.plot p,.review p{line-height:1.65;color:var(--muted)}.quiz{display:flex;flex-direction:column;gap:19px}.quiz h2{font-size:21px}.answers{display:grid;gap:10px}.choice{white-space:normal;justify-content:flex-start;gap:13px;text-align:left;padding:13px;font-size:16px;font-weight:600;border-color:#cad9e4;border-radius:13px;min-height:62px}.num{flex:none;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#eef3f7;color:var(--muted);font-size:14px;font-weight:750}.correct{background:var(--soft);color:#006254;border-color:var(--teal)}.correct .num{color:white;background:var(--teal)}.wrong{background:#fff5ea;border-color:#cc7933}.wrong .num{background:#9f4f13;color:white}.feedback{border-radius:13px;line-height:1.65;padding:16px;color:#3a5771;background:#f1f6fa}.feedback b{display:block;margin-bottom:5px}.feedback.good{background:#e6f7f2;color:#09594e}.feedback.retry{background:#fff4e7;color:#84430c}.missionLinks,.btnRow{flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:auto}.review{max-width:800px;margin:auto}.review>p{margin:10px 0 17px}.review article{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:15px;align-items:center}.review .missionLinks{margin-top:16px}dialog{width:min(580px,94vw);max-height:94vh;max-height:94dvh;color:var(--ink);margin:auto;border-radius:22px;border:0;padding:0;box-shadow:0 20px 55px #1128394d}dialog::backdrop{background:#0a203d88;backdrop-filter:blur(3px)}.modalHead{padding:9px 12px 9px 23px;position:sticky;top:0;background:white;border-bottom:1px solid var(--line)}#dialogBody{padding:20px 24px 26px}.steps{font-size:16px;line-height:1.75}.steps h3{margin:20px 0 8px;font-size:18px;color:#006f63}.steps h3:first-child{margin-top:0}.steps p{margin-bottom:12px}.note{padding:15px;border-radius:12px;background:#e9f7f4;color:#155e58}.steps ol{padding-left:23px}.steps li{margin:8px 0}.sources{display:grid;gap:6px;color:#166597;font-size:14px}.share{text-align:center}.share>svg{display:block;margin:auto;width:min(100%,54vh);height:auto}.share strong{font-size:18px}.share p{user-select:all;color:#146898;letter-spacing:0;font-size:16px;margin:6px auto 16px}.btnRow{justify-content:center}.btnRow a,.btnRow button{font-size:14px}@media(hover:hover){button:enabled:hover,.plain:hover{background:#edf5f8}button.solid:hover{background:#005c52}.type[aria-pressed=true]:hover,button[data-layer][aria-pressed=true]:hover{background:#daf3ed}.choice:enabled:hover{border-color:#227563}}
+@media(min-width:1100px) and (max-height:795px){main{margin-top:10px}.bar{min-height:55px}.scenetop,.layers,.ctrl{padding-block:7px}.side{padding:12px}.big canvas{height:clamp(355px,calc(100vh - 324px),494px)}.key{height:30px}}
+@media(max-width:1099px){.bar,main{padding-inline:14px}#lab{gap:9px 12px;grid-template-columns:minmax(0,1fr) 243px}.side{padding:12px;gap:8px}.type{padding:8px;gap:8px}.type b{font-size:14.5px}.type small{font-size:12px}.type>.ico{width:15px}.scenetop,.ctrl,.layers{padding:9px 12px}.bar{min-height:57px}nav{gap:5px}nav button{padding-inline:12px}#home{font-size:19px;gap:9px}#home svg{width:33px}.observe{padding:11px}.observe p{font-size:14px}.topic{gap:4px 8px}.views button{padding:0 10px}.layers button{padding-inline:9px}.quiz{gap:14px}.choice{font-size:15px;padding:11px}.below{font-size:12px}.world canvas{min-height:375px}#play{min-width:111px}.quiz h2{font-size:19px}}
+@media(max-width:946px){.tools span{display:none}#lab{grid-template-columns:minmax(0,1fr);gap:12px}.bar{grid-template-columns:auto 1fr auto}nav{justify-content:center}.side{padding:14px}.side h2{display:none}#types{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto;gap:6px}.type{flex-direction:column;text-align:center;gap:4px;padding:10px 2px}.type .mini{width:54px}.type>.ico{display:none}.type small{margin-top:0}.observe{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px}.observe p{margin:0}.observe .plain{width:auto}.big canvas{min-height:0}.missionLayout{grid-template-columns:1fr;gap:12px}.plotdata{max-height:33vh;max-width:100%;margin:10px auto}.plot p{font-size:14px}.choice{min-height:52px;padding-block:9px}.quiz{gap:13px}.missionHead h1{font-size:20px}.missionHead{padding-block:4px 12px}.cardtitle{font-size:16px}#home{font-size:18px}.tools button{padding:0 6px}.choice .num{width:26px;height:26px}.type b{font-size:14px}.type small{font-size:12px}.key{height:32px}}
+@media(max-width:730px){main{margin-top:9px}.bar,main{padding-inline:10px}.bar{grid-template-columns:1fr auto;gap:0;padding-top:4px}.tools{grid-column:2;grid-row:1}nav{grid-row:2;grid-column:1/-1;height:47px;gap:0}nav button{width:50%;font-size:15px}.scenetop{padding:7px 10px}.topic{flex-direction:column;align-items:flex-start;gap:1px}#place{font-size:12px}.views button{font-size:14px;padding:0 8px;gap:4px}.layers{gap:6px;padding:8px}.layers button{font-size:13px;padding:0 7px;gap:5px}.layers [data-layer]:before{width:15px;height:15px;line-height:13px}.observe{grid-template-columns:1fr auto;gap:5px 9px}.observe h3{grid-row:1;grid-column:1}.observe p{grid-row:2;grid-column:1}.observe .plain{grid-column:2;grid-row:1/3}.type small{font-size:11px}.type b{font-size:13px}.type{gap:4px;padding-block:8px}.side{padding:9px}.below{flex-wrap:wrap}#play{min-width:100px;font-size:14px;padding:0 8px}.missionHead{justify-content:center;gap:10px}.missionHead h1{font-size:19px;gap:9px}.dots button{width:40px;min-height:40px;height:40px}.plotdata{max-height:42vh}.quiz h2{font-size:18px}.key{gap:12px}}
+@media(max-width:585px){#types{display:flex;flex-wrap:wrap}.type{flex:1 1 43%;flex-direction:row;gap:7px;text-align:left;justify-content:start;padding:7px}.type .mini{width:41px}.type:last-child{justify-content:center}.scenetop{gap:4px}.views{padding:3px}.views button{font-size:13px;padding:0 9px;min-height:38px}.views .ico{display:none}.topic h1{font-size:16px}.ctrl{display:grid;grid-template-columns:1fr auto auto;gap:5px 8px;padding:6px 10px 10px}.slider{grid-column:1/-1;grid-row:1;margin:0 5px}#play{min-height:44px}.layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#flip{margin-left:0}.layers button{min-height:40px}.world canvas{aspect-ratio:1000/635}.key{font-size:12px;gap:9px}.key span{gap:4px}.key em{width:11px;height:11px}.panel{border-radius:15px}.tools{gap:0}.tools button{min-width:40px}#home{font-size:17px;gap:6px}#home svg{width:30px}.below{font-size:11px}.cardtitle{font-size:15px}.cardtitle span{font-size:11px}.quiz,.plot,.review{padding:14px}.steps{font-size:15px}.observe p{font-size:13px}#dialogBody{padding:15px}.review article{gap:9px;font-size:14px}.missionLinks button{padding:0 10px;font-size:14px}.share p{font-size:14px}.share strong{font-size:16px}}
+@media(max-width:375px){#home{font-size:16px}.tools button{min-width:37px}.topic h1{font-size:14.5px}.views button{padding-inline:6px}.type .mini{width:34px}.type b{font-size:12px}.type small{font-size:10px}.type{gap:4px;padding-inline:4px}.observe .plain{padding-inline:8px;font-size:13px}.observe .plain svg{display:none}.key{gap:7px}.below{font-size:11px}.missionHead h1{font-size:17px}.share p{font-size:13px}}</style></head>
+<body>
+<header><div class="bar"><button id="home" title="자유 탐구로 돌아가기"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#103858"/><circle cx="29" cy="9" r="3" fill="#ffbe5a"/><path d="M5 25 15 11 21 18 25 13 35 25" fill="#f6ffff"/><path d="M5 25 15 17 21 23 25 19 35 25 20 32Z" fill="#2ab6a1"/><path d="M6 27 20 32 34 27" fill="none" stroke="white" stroke-width="2"/></svg>판 경계 실험실</button>
+<nav><button id="explore" aria-current="page"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg>자유 탐구</button><button id="mission"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 7-7m-2-1 3-3v3h3l-3 3h-3Z"/></svg>추리 미션 <span id="score">0/5</span></button></nav>
+<div class="tools"><button id="guide" title="활동 안내와 도움말" aria-label="활동 안내와 도움말"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.6 2.5Q12 12 12 14m0 3v.15"/></svg><span>도움말</span></button><button id="qr" title="수업용 QR과 파일 내려받기" aria-label="수업용 QR과 파일 내려받기"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 3h1m5 0h1M21 13h-1"/></svg></button><button id="fullscreen" aria-label="전체 화면" title="전체 화면"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M3 16v5h5"/></svg></button></div></div></header>
+<main><section id="lab"><article class="panel big">
+<div class="scenetop"><div class="topic"><h1 id="sceneTitle">해양판과 대륙판의 섭입</h1><span id="place"></span></div><div class="views"><button id="solidView" data-view="3d" aria-pressed="true"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>입체</button><button id="flat" data-view="flat" aria-pressed="false"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 4h18v16H3zM3 10c6-3 10 5 18 2M3 14c6-3 10 5 18 2"/></svg>단면</button></div></div>
+<div class="world"><canvas id="earth" width="1000" height="540" role="img" aria-label="판의 이동 모형">판 이동과 지진 분포 모형</canvas><div class="key" id="key"></div></div>
+<div class="layers"><button data-layer="label">지형 이름</button><button data-layer="quake">진원 분포</button><button data-layer="magma" id="hot">마그마</button><button id="flip" class="plain"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M12 2v20m-4-5H2l6-11Zm8 0h6L16 6Z"/></svg>좌우 반전</button></div>
+<div class="ctrl"><button class="solid" id="play"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M6 4v16l13-8Z"/></svg>전체 재생</button>
+<div class="slider"><label for="move">판 이동 <output id="percent" for="move">60%</output></label><input type="range" id="move" min="0" max="100" value="60" step="1"></div>
+<button id="speed" title="속도 변경" aria-label="재생 속도 1배, 눌러서 변경">1×</button><button id="again" aria-label="판을 처음 위치로" title="판을 처음 위치로"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 5v6h6m-6 0a9 9 0 1 1 3 8"/></svg></button></div></article>
+<aside class="side panel"><h2>판 경계 선택</h2><div id="types"></div><div class="observe"><h3><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 7-7m-2-1 3-3v3h3l-3 3h-3Z"/></svg>관찰 질문</h3><p id="observeQ"></p><button id="answer" class="plain"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2ZM12 6v15"/></svg>원리 확인</button></div></aside>
+<div class="below"><span><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M8 13V5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v4-2a2 2 0 0 1 4 0v5q0 7-7 7-4 0-6-3l-4-6q-1-4 3-2Z"/></svg><span id="hint">화살표를 끌어 보세요.</span></span><span>학습용 모형 · 크기와 시간은 실제 비율과 다릅니다.</span></div></section>
+<section id="detective" aria-label="추리 미션" hidden></section></main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="modalHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="dialogBody"></div></dialog>
+<template id="share"><div class="share"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 43" width="1032" height="1032" shape-rendering="crispEdges" aria-label="수업용 접속 QR" role="img"><rect width="43" height="43" fill="white"/><path fill="#0e243e" d="M5 5h7v1h-7zM13 5h4v1h-4zM19 5h3v1h-3zM24 5h6v1h-6zM31 5h7v1h-7zM5 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM20 6h3v1h-3zM25 6h1v1h-1zM28 6h2v1h-2zM31 6h1v1h-1zM37 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM13 7h2v1h-2zM21 7h2v1h-2zM25 7h1v1h-1zM28 7h1v1h-1zM31 7h1v1h-1zM33 7h3v1h-3zM37 7h1v1h-1zM5 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h6v1h-6zM21 8h2v1h-2zM27 8h2v1h-2zM31 8h1v1h-1zM33 8h3v1h-3zM37 8h1v1h-1zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM15 9h1v1h-1zM19 9h3v1h-3zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM33 9h3v1h-3zM37 9h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM18 10h3v1h-3zM22 10h1v1h-1zM25 10h3v1h-3zM29 10h1v1h-1zM31 10h1v1h-1zM37 10h1v1h-1zM5 11h7v1h-7zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h7v1h-7zM13 12h1v1h-1zM16 12h2v1h-2zM20 12h3v1h-3zM24 12h3v1h-3zM6 13h1v1h-1zM8 13h1v1h-1zM10 13h8v1h-8zM19 13h1v1h-1zM23 13h2v1h-2zM26 13h1v1h-1zM28 13h5v1h-5zM34 13h2v1h-2zM37 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM9 14h2v1h-2zM13 14h1v1h-1zM18 14h1v1h-1zM20 14h2v1h-2zM23 14h1v1h-1zM29 14h4v1h-4zM36 14h2v1h-2zM5 15h8v1h-8zM15 15h1v1h-1zM21 15h2v1h-2zM24 15h2v1h-2zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h2v1h-2zM35 15h3v1h-3zM8 16h2v1h-2zM12 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM20 16h3v1h-3zM25 16h3v1h-3zM29 16h2v1h-2zM33 16h2v1h-2zM7 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h3v1h-3zM26 17h2v1h-2zM29 17h3v1h-3zM34 17h1v1h-1zM36 17h2v1h-2zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM14 18h3v1h-3zM20 18h3v1h-3zM27 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM35 18h3v1h-3zM6 19h1v1h-1zM8 19h2v1h-2zM11 19h1v1h-1zM13 19h2v1h-2zM17 19h2v1h-2zM22 19h1v1h-1zM25 19h1v1h-1zM28 19h7v1h-7zM36 19h1v1h-1zM8 20h2v1h-2zM15 20h1v1h-1zM17 20h3v1h-3zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM36 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM13 21h2v1h-2zM17 21h2v1h-2zM20 21h2v1h-2zM23 21h2v1h-2zM26 21h3v1h-3zM31 21h1v1h-1zM33 21h1v1h-1zM36 21h1v1h-1zM5 22h2v1h-2zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h2v1h-2zM28 22h2v1h-2zM32 22h1v1h-1zM34 22h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM30 23h2v1h-2zM35 23h1v1h-1zM37 23h1v1h-1zM7 24h2v1h-2zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h4v1h-4zM19 24h6v1h-6zM26 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM37 24h1v1h-1zM10 25h2v1h-2zM16 25h3v1h-3zM22 25h1v1h-1zM24 25h1v1h-1zM27 25h4v1h-4zM6 26h1v1h-1zM13 26h1v1h-1zM15 26h2v1h-2zM18 26h2v1h-2zM23 26h4v1h-4zM30 26h2v1h-2zM35 26h3v1h-3zM5 27h3v1h-3zM10 27h4v1h-4zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM29 27h3v1h-3zM33 27h2v1h-2zM37 27h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM17 28h1v1h-1zM19 28h3v1h-3zM23 28h1v1h-1zM26 28h3v1h-3zM30 28h3v1h-3zM34 28h1v1h-1zM5 29h1v1h-1zM7 29h3v1h-3zM11 29h3v1h-3zM15 29h4v1h-4zM20 29h7v1h-7zM29 29h5v1h-5zM36 29h2v1h-2zM13 30h4v1h-4zM18 30h2v1h-2zM21 30h5v1h-5zM27 30h3v1h-3zM33 30h2v1h-2zM36 30h2v1h-2zM5 31h7v1h-7zM13 31h1v1h-1zM15 31h3v1h-3zM19 31h1v1h-1zM22 31h2v1h-2zM25 31h2v1h-2zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h3v1h-3zM5 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM16 32h2v1h-2zM21 32h1v1h-1zM23 32h3v1h-3zM29 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM5 33h1v1h-1zM7 33h3v1h-3zM11 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM22 33h2v1h-2zM27 33h1v1h-1zM29 33h6v1h-6zM36 33h2v1h-2zM5 34h1v1h-1zM7 34h3v1h-3zM11 34h1v1h-1zM13 34h2v1h-2zM18 34h5v1h-5zM24 34h3v1h-3zM31 34h1v1h-1zM33 34h4v1h-4zM5 35h1v1h-1zM7 35h3v1h-3zM11 35h1v1h-1zM14 35h1v1h-1zM17 35h2v1h-2zM21 35h1v1h-1zM23 35h1v1h-1zM26 35h3v1h-3zM33 35h1v1h-1zM37 35h1v1h-1zM5 36h1v1h-1zM11 36h1v1h-1zM13 36h1v1h-1zM16 36h1v1h-1zM18 36h2v1h-2zM23 36h1v1h-1zM26 36h2v1h-2zM29 36h2v1h-2zM5 37h7v1h-7zM14 37h3v1h-3zM18 37h4v1h-4zM26 37h2v1h-2zM29 37h2v1h-2zM33 37h1v1h-1zM36 37h1v1h-1z"/></svg><strong>태블릿 카메라로 스캔하세요.</strong><p id="shareUrl">https://plate-lab-kr-2027.onrender.com/</p><div class="btnRow"><button class="solid" id="copy">링크 복사</button><a class="plain" download="월요일_판경계_QR.png" href="https://plate-lab-kr-2027.onrender.com/plate-qr.png">QR 저장</a><a class="plain" download="월요일_판경계_실험실.html" href="https://plate-lab-kr-2027.onrender.com/index.html"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>오프라인용 HTML</a></div></div></template><template id="howto"><div class="steps"><h3>판을 직접 움직여 보세요</h3>
+<p>화살표를 표시된 방향으로 끌거나, 판 이동 슬라이더를 미세요. 처음 화면은 변화가 60% 진행된 예시예요. <b>전체 재생</b>을 누르면 처음부터 움직여요. 판 이동 값은 변화 과정을 나눈 것으로 특정 연대나 속력을 뜻하지 않아요.</p>
+<h3>20분 탐구 순서</h3><ol><li><b>예측 · 2분</b>　지형 이름과 진원 분포를 끄고 어느 쪽에서 깊은 지진이 일어날지 생각해 보세요.</li><li><b>비교 · 10분</b>　다섯 모형의 움직임, 지형, 진원의 깊이, 화산 활동을 비교하세요. 단면을 좌우로 반전해도 설명할 수 있나요?</li><li><b>추리 · 6분</b>　미션에서 관측 자료를 근거로 다섯 문제를 해결하세요.</li><li><b>설명 · 2분</b>　가장 헷갈린 두 경계의 차이를 한 문장으로 짝에게 설명하세요.</li></ol>
+<h3>모형을 읽는 법</h3><p>판은 지각과 그 아래 단단한 맨틀 일부를 포함합니다. 연약권은 대부분 고체지만 오랜 시간에 걸쳐 변형됩니다. 배경의 붉은색은 뜨거운 맨틀입니다. 밝은 주황색의 마그마와 구분하세요.</p><p>점은 진원 분포를 나타내며 깊이 구간은 약 0~70 km, 70~300 km, 300~700 km입니다. 점 개수로 지진의 횟수나 규모를 비교할 수 없어요. 변환 단층 모형의 지표에 찍힌 점은 진원을 지표에 투영한 진앙입니다.</p>
+<p>지형의 높이와 판 두께, 기울기, 이동 거리를 과장했습니다. 각 장소는 이해를 돕는 실제 사례이며 모형과 미션에는 학습용 가상 자료를 사용했어요. 새로고침하면 미션 진행 상황은 초기화됩니다.</p>
+<h3>더 알아보기</h3><div class="sources"><a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noreferrer">미국 지질조사국 · 판의 운동</a><a href="https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake" target="_blank" rel="noreferrer">미국 지질조사국 · 진원의 깊이</a><a href="https://www.nps.gov/subjects/geology/plate-tectonics-subduction-zones.htm" target="_blank" rel="noreferrer">미국 국립공원관리청 · 섭입대</a></div></div></template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const types=[{"kind":"수렴형 · 섭입","pair":"해양판 + 대륙판","title":"해양판과 대륙판의 섭입","loc":"안데스산맥","names":["해양판","대륙판"],"question":"해구에서 대륙 쪽으로 갈수록 진원의 깊이는 어떻게 달라질까요?","lead":"해구에서 대륙 쪽으로 갈수록 대체로 진원이 깊어져요.","why":"밀도가 큰 해양판이 대륙판 아래로 비스듬히 들어가요. 두 판이 만나는 곳에 해구가 생기고, 내려가는 판을 따라 진원이 깊어져요.","mag":"섭입하는 판에서 빠져나온 물이 위쪽 맨틀의 녹는점을 낮춰요. 맨틀 일부가 녹아 생긴 마그마가 올라오면 대륙 가장자리에 화산대가 만들어져요.","try":"지형 이름과 마그마를 끄고 좌우를 반전해 보세요. 진원만 보고 어느 판이 내려가는지 말해 볼까요?"},{"kind":"수렴형 · 섭입","pair":"해양판 + 해양판","title":"두 해양판의 섭입","loc":"마리아나 해구와 열도","names":["A판","B판"],"question":"두 판 모두 해양판이에요. 어느 판이 내려가고, 어느 판 위에 화산섬이 생길까요?","lead":"이 모형에서는 A판이 내려가고 B판 위에 화산섬이 생겨요.","why":"오래되어 차갑고 밀도가 큰 해양판이 상대편 해양판 밑으로 들어가는 경우예요. 해구에서 B판 쪽으로 갈수록 대체로 진원이 깊어져요.","mag":"내려가는 판에서 나온 물의 영향으로 위쪽 맨틀이 부분적으로 녹아요. 마그마가 상승해 해저 화산을 만들고 그 일부가 수면 위로 드러나면 화산섬이 돼요. 여러 섬이 호 모양으로 이어진 지형을 호상 열도라고 해요.","try":"두 섭입 모형을 비교해 보세요. 해구와 화산의 위치는 어떻게 비슷하고, 화산이 놓이는 판은 어떻게 다른가요?"},{"kind":"수렴형 · 충돌","pair":"대륙판 + 대륙판","title":"두 대륙판의 충돌","loc":"히말라야산맥","names":["대륙판","대륙판"],"question":"산이 높아질 때 산 아래에 있는 대륙 지각의 두께는 어떻게 변할까요?","lead":"두 대륙이 밀어붙이면 지각이 두꺼워지고 높은 산맥이 솟아요.","why":"대륙 지각은 밀도가 비교적 작아 깊이 가라앉기 어려워요. 충돌할 때 지층이 휘거나 단층을 따라 겹치면서 지각이 두꺼워지고 습곡 산맥이 발달해요.","mag":"충돌대에서는 얕은 지진이 많이 일어나요. 해양판 섭입대에서 흔히 보는 화산대는 일반적으로 잘 발달하지 않아요.","try":"단면으로 바꿔 판을 움직여 보세요. 산꼭대기와 지각 아래 경계가 각각 어느 쪽으로 이동하나요?"},{"kind":"발산형 · 해령","pair":"해양판 + 해양판","title":"두 해양판이 멀어지는 해령","loc":"대서양 중앙 해령","names":["해양판","해양판"],"question":"해령에서 같은 거리만큼 떨어진 양쪽 해저 암석의 나이는 어떻게 다를까요?","lead":"해령에서 새 해양 지각이 생겨 양쪽으로 이동해요.","why":"두 판이 멀어지면 그 아래의 뜨거운 맨틀이 올라와요. 압력이 낮아지면서 맨틀 일부가 녹고 마그마가 식어 새로운 해양 지각이 만들어져요.","mag":"이 모형에서는 양쪽 판이 같은 속력으로 벌어져요. 해령 가까이에서 암석 나이가 가장 적고, 양쪽에서 같은 거리만큼 떨어진 암석의 나이는 비슷해요. 해령 부근에서는 얕은 지진이 주로 일어나요.","try":"단면에서 같은 색 띠 한 쌍이 이동하는 모습을 추적해 보세요. 띠는 지각이 만들어진 순서를 나타내요."},{"kind":"보존형 · 변환 단층","pair":"서로 어긋나는 두 판","title":"두 판이 스치는 변환 단층","loc":"산안드레아스 단층","names":["A판","B판"],"question":"평면에서 처음에 이어져 있던 하천이 어떻게 어긋나나요?","lead":"두 판이 경계를 따라 수평으로 어긋나요.","why":"두 판이 나란히 스칠 때 단층을 가로지르던 하천의 양쪽 구간이 서로 어긋나요. 이 경계에서 판이 새로 만들어지거나 소멸하지는 않아요.","mag":"마찰 때문에 움직임이 막혔다가 갑자기 미끄러지면서 주로 얕은 지진이 일어나요. 일반적으로 화산 활동은 드물어요.","try":"평면에서 판 이동을 0%로 되돌린 뒤 화살표를 위아래로 끌어 보세요. 하천이 처음에 어떻게 이어져 있었나요?"}],tasks=[{"title":"어느 판이 내려갈까?","caption":"두 해양판의 진원 분포","desc":"점 하나는 지진이 시작된 위치인 진원입니다. 해구를 기준으로 양쪽의 진원 깊이를 비교하세요.","q":"이 자료로 추론한 판의 운동은?","o":["B판이 동쪽으로 섭입한다.","A판이 서쪽으로 섭입한다.","두 판이 해구에서 멀어진다."],"a":1,"hint":["서쪽으로 갈수록 깊어지는 점들을 따라가 보세요. B판은 그 위에 있어요.","","멀어지는 경계에서 해구와 깊은 지진이 함께 나타날까요?"],"sol":"오른쪽의 A판이 왼쪽 B판 아래로 들어가요. 해구에서 서쪽으로 갈수록 진원이 깊어지는 것이 근거예요.","link":1,"flip":true},{"title":"바다 밑 암석의 나이","caption":"양쪽 해저에서 얻은 암석의 나이","desc":"같은 간격으로 암석을 채취했어요. 가로축 숫자는 판 경계에서 각 지점까지의 거리입니다.","q":"이 나이 분포를 가장 잘 설명한 것은?","o":["해령에서 새 지각이 생겨 양쪽으로 이동한다.","가장 오래된 지각이 경계에 모인다.","두 대륙판이 충돌해 산맥을 만든다."],"a":0,"hint":["","경계에 가장 가까운 두 막대의 높이부터 비교해 보세요.","자료는 해저 암석의 나이예요. 양쪽이 대칭인 까닭은 무엇일까요?"],"sol":"경계에서 20 km 떨어진 암석은 양쪽 모두 200만 년, 100 km 떨어진 암석은 모두 1,000만 년이에요. 경계에서 지각이 새로 생겨 양쪽으로 이동한 결과예요.","link":3},{"title":"끊어진 하천의 비밀","caption":"위에서 본 단층과 하천","desc":"하천은 원래 하나로 이어져 있었어요. 변화가 나타나는 동안 두 판 사이의 간격은 일정했어요.","q":"그림 속 경계에서 예상되는 현상은?","o":["새 해양 지각이 만들어진다.","깊은 지진이 한쪽으로 줄지어 나타난다.","두 판이 수평으로 어긋나며 주로 얕은 지진이 일어난다."],"a":2,"hint":["두 판 사이가 벌어지지 않았어요. 하천 양쪽의 위치에 주목하세요.","깊은 지진이 줄지어 나타나려면 한 판이 다른 판 아래로 내려가야 해요.",""],"sol":"하천이 단층을 따라 서로 반대쪽으로 이동했어요. 판이 생성되거나 소멸하지 않는 보존형 경계의 단서예요.","link":4},{"title":"두 산맥은 어떻게 다를까?","caption":"두 수렴형 경계에서 얻은 단서","desc":"두 곳 모두 판이 서로 다가오는 지역입니다. 산맥 이외에 어떤 단서가 있는지 살펴보세요.","q":"(가)와 (나)의 형성 과정을 바르게 연결한 것은?","o":["(가) 해양판 섭입, (나) 대륙판 충돌","(가) 대륙판 충돌, (나) 해양판 섭입","(가)와 (나) 모두 대륙판 충돌"],"a":1,"hint":["해구가 나타나고 깊은 지진도 일어나는 곳을 먼저 찾으세요.","","(나)의 해구와 깊은 진원을 대륙판끼리의 충돌로 설명할 수 있을까요?"],"sol":"(가)는 두 대륙판이 충돌해 지각이 두꺼워진 지역이에요. (나)는 해양판이 대륙판 아래로 들어가면서 해구와 화산대가 발달했어요.","link":2},{"title":"화산 관측소를 세운다면?","caption":"해양에서 대륙까지의 진원 분포","desc":"P는 바다, Q는 해구, R은 대륙입니다. 진원이 배열된 방향으로 내려가는 판을 따라가 보세요.","q":"섭입에 따른 화산대를 관찰하기 가장 좋은 위치는?","o":["바다 쪽 P","해구 중심 Q","대륙 쪽 R"],"a":2,"hint":["P가 놓인 해양판이 어떤 판 아래로 들어가고 있나요?","해구는 판이 휘어 들어가기 시작하는 곳이에요. 내려간 판 위쪽에서 만들어진 마그마가 어디로 올라올까요?",""],"sol":"진원이 오른쪽으로 갈수록 깊어져요. 내려가는 판에서 방출된 물의 영향으로 위쪽 맨틀이 부분적으로 녹아 대륙 쪽 R에 화산대가 발달할 수 있어요.","link":0}];
+function ic(key){const paths={
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z',
+ goal:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 7-7m-2-1 3-3v3h3l-3 3h-3Z',
+ qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 3h1m5 0h1M21 13h-1',
+ expand:'M3 8V3h5m8 0h5v5m0 8v5h-5M3 16v5h5',shrink:'M8 3v5H3m13-5v5h5M3 16h5v5m13-5h-5v5',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.6 2.5Q12 12 12 14m0 3v.15',
+ pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',cube:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10',section:'M3 4h18v16H3zM3 10c6-3 10 5 18 2M3 14c6-3 10 5 18 2',
+ check:'M4 12l5 5L20 6',play:'M6 4v16l13-8Z',pause:'M6 5h3v14H6zM15 5h3v14h-3z',reset:'M3 5v6h6m-6 0a9 9 0 1 1 3 8',flip:'M12 2v20m-4-5H2l6-11Zm8 0h6L16 6Z',
+ book:'M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2ZM12 6v15',x:'M5 5l14 14M5 19 19 5',drag:'M8 13V5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v4-2a2 2 0 0 1 4 0v5q0 7-7 7-4 0-6-3l-4-6q-1-4 3-2Z',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'};
+return '<svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="'+(key==='play'||key==='pause'?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="'+paths[key]+'"/></svg>'}
+function mini(i){
+const seas=['M0 13H44L29 20H0Z','M0 13H60V22H0Z','','M0 11H60V24H0Z',''];
+const ground=['M0 19H17L25 23 33 13 41 11 48 2 54 10 60 11V40H0Z','M0 19H18L25 23 34 18 42 6 49 18 60 18V40H0Z','M0 17H12L21 6 25 11 32 1 40 10 44 5 50 13 60 16V40H0Z','M0 23L13 21 27 14 30 17 33 14 46 21 60 23V40H0Z','M0 6H60V40H0Z'];
+return '<svg class="mini" width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#daf0f6"/><path fill="#3188b6" d="'+seas[i]+'"/><path fill="'+(i===4?'#8eb57d':'#c17a52')+'" d="'+ground[i]+'"/>'+(i<2?'<path fill="none" stroke="#315977" stroke-width="6" d="M0 21H15Q24 21 38 41"/><path fill="none" stroke="#ffb03f" stroke-width="3" d="M44 31V16L'+(i===0?'48 5':'42 10')+'"/>':i===2?'<path d="M0 24q15 6 30-9 15 14 30 8M0 32q15 6 30-9 15 14 30 8" fill="none" stroke="#fed295" stroke-width="4"/>':i===3?'<path d="M30 16 22 40H38Z" fill="#ffc159"/>':'<path d="M0 13h29m2 16h29" stroke="#258db0" stroke-width="5"/><path d="M30 5v36" stroke="#5e5940" stroke-width="3"/><path d="M16 31V18l-4 4m4-4 4 4M45 10v13l-4-4m4 4 4-4" fill="none" stroke="white" stroke-width="2.5"/>')+'</svg>'}
+const canvas=$('earth'),ctx=canvas.getContext('2d',{alpha:true});
+const {sin,cos,max,min,abs,sqrt,pow,exp,floor,round,PI}=Math;
+const cap=(x,a=0,b=1)=>max(a,min(b,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>cap(t)**2*(3-2*cap(t)),bump=t=>exp(-t*t);
+function grad(y,h,...colors){const g=ctx.createLinearGradient(0,y,0,h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+function poly(ps,fill,line,w=1){
+ if(!ps.length)return;ctx.beginPath();ctx.moveTo(...ps[0]);for(let i=1;i<ps.length;i++)ctx.lineTo(...ps[i]);
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ if(line){ctx.strokeStyle=line;ctx.lineWidth=w;ctx.stroke()}
+}
+function circ(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}}
+function oval(x,y,w,h,fill){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,2*PI);ctx.fillStyle=fill;ctx.fill()}
+function glow(x,y,w,h,color){ctx.save();ctx.translate(x,y);ctx.scale(w,h);const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'rgba(247,108,24,0)');circ(0,0,1,g);ctx.restore()}
+function randFn(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+const ink='#112f44',fonts='Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const quakeColors=['#ffe15a','#44e2f6','#e39aff'];
+const hitTags=[];
+function render(){
+ if(active!=='explore'||!canvas.clientWidth)return;
+ const cw=canvas.clientWidth,ch=canvas.clientHeight,dpr=min(window.devicePixelRatio||1,2),w=round(cw*dpr),h=round(ch*dpr);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const small=cw<530,sz=small?1.38:cw<755?1.14:1;
+ const p=progress/100,t=kind,sub=t<=1,isl=t===1,col=t===2,ridge=t===3,trans=t===4;
+ const topView=trans&&flat,pers=!flat;
+ const base=trans?(topView?457:319):flat?(col?196:164):(col?233:207);
+ const rise=trans?(topView?408:226):flat?0:101;
+ const dx=flat?0:79,scale=(1000-68-dx)/1000,sy=trans?.63:flat?1.16:1;
+ const bottom=461,depth=(bottom-base)/sy;
+ const x0=34,X=(x,z=0)=>x0+x*scale+dx*z,Y=(d,z=0)=>base+d*sy-rise*z;
+ const P=(x,d,z=0)=>[X(x,z),Y(d,z)];
+ const F=(x)=>mirror?1000-x:x;
+ const activeHot=layers.magma&&(ridge||sub);
+ const zoom=small?1.55:cw<740?1.15:1;
+ let seed=randFn(202712),flags=[];hitTags.length=0;
+ ctx.setTransform(w/1000,0,0,h/540,0,0);ctx.clearRect(0,0,1000,540);
+ ctx.lineJoin='round';ctx.lineCap='round';
+ function sky(){
+  let r=randFn(67);
+  for(let [x,y,sc] of [[-24,86,.8],[460,42,.57],[901,98,.76],[685,88,.48],[78,34,.35]]){
+   ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.globalAlpha=.45;
+   ctx.beginPath();ctx.moveTo(-60,0);ctx.bezierCurveTo(-51,-13,-23,-15,-8,-11);ctx.bezierCurveTo(1,-48,51,-53,69,-23);ctx.bezierCurveTo(88,-28,113,-21,118,-10);ctx.quadraticCurveTo(146,-12,159,0);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();
+   for(let j=0;j<3;j++)oval(10+r()*135,5+r()*6,10+r()*24,1.9,'#fff');ctx.restore()
+  }
+  ctx.save();ctx.translate(497,453);ctx.scale(1,.067);
+  const g=ctx.createRadialGradient(0,0,0,0,0,483);g.addColorStop(0,'#41657655');g.addColorStop(.87,'#47718430');g.addColorStop(1,'#3982ac00');ctx.fillStyle=g;ctx.fillRect(-500,-512,1000,1024);ctx.restore();
+ }
+ sky();ctx.save();if(mirror){ctx.translate(1000,0);ctx.scale(-1,1)}
+ const boundary=436,cone=642,creep=112*p,heat=sm((p-.26)/.32),vol=(.09+.91*sm((p-.29)/.51));
+ const elev=.3+.7*p,front=flat?.32:0;
+ function ocean(x){
+  const q=max(0,x-318)/118;
+  return 36+1.4*sin((x-creep)/31)+.85*cos((x-creep)/11)+(9+22*elev)*q*q;
+ }
+ const dipAt=ocean(boundary);
+ const dip=x=>{const h=x-boundary;return x<=boundary?ocean(x):dipAt+(.29+.24*elev)*h+.00092*h*h};
+ const slabEnd=543+350*p;
+ const wedgeBottom=x=>min(dip(x),isl?90:94+6*bump((x-755)/120));
+ const craterZ=.32;
+ function radial(x,z,cx,cz,rx,rz){return sqrt(((x-cx)/rx)**2+((z-cz)/rz)**2)}
+ function tc(x,z){
+  const a=z*380,sin1=sin(x*.028+sin(a*.03)*1.3),sin2=cos(x*.076+a*.013),rock=(sin(x*.168+a*.08)+sin(x*.061-a*.033)*1.25+cos(x*.315-a*.043));
+  if(sub){
+   if(x<=boundary)return ocean(x)+.6*sin1;
+   const shore=sm((x-boundary)/(isl?102:127)),inland=sm((x-boundary)/140);
+   const cone1=radial(x,z,cone,.32,97,.266),cone2=radial(x,z,cone+34,.78,96,.278);
+   const c1=pow(max(0,1-cone1),1.55),c2=pow(max(0,1-cone2),1.35);
+   const mass=isl?28-12*elev*bump((x-663)/130)+3*sin1+1.5*sin2:
+    -11-(6+14*elev)*bump((x-697)/149)-5*sin1-4*sin2-1.6*rock-4*sin(a*.04);
+   const peak=vol*((isl?101:94)*c1+(isl?75:58)*c2)+elev*8*bump((x-661)/89);
+   return mix(dipAt,mass,shore)-inland*peak+2.6*sin(x*.057+a*.033)*inland;
+  }
+  if(col){
+   const u=abs(x-498),b=88+79*(1-p),A=bump((x-494+17*sin(a*.021))/b);
+   const ridges=(.59+.18*sin(x*.062+2.3*sin(a*.012))+.16*sin(x*.098-a*.017)+.1*sin(a*.036)+.06*rock);
+   return -8-4.9*sin1-4.3*sin2-1.9*rock-(15+78*p)*A*ridges-11*cos(x*.09+a*.031)*bump(u/211);
+  }
+  if(ridge){
+   const a1=abs(x-500),v=a1-creep*.95,flank=exp(-a1/145);
+   return 74-(32+32*elev)*flank+2.8*sin(v/10+sin(z*17))+2.3*sin(v/4.3)+1.6*rock+13*bump(a1/11);
+  }
+  const side=x>500?1:-1,k=z+side*shift;
+  return -(7+7.8*sin(x*.029+2*sin(k*8))+5*cos(x*.047+k*11)+4*sin(k*32+x*.015)+2*rock)*(.2+.8*sm(abs(x-500)/160))
+ }
+ const shift=.225*p;
+ const top=x=>tc(x,front);
+ const thick=x=>col?50+elev*90*bump((x-500)/151):ridge?22+53*(1-exp(-abs(x-500)/150)):51;
+ const moho=x=>col?33+75*elev*bump((x-500)/155)+3*sin(x/12):ridge?top(x)+12:35;
+ function samples(a,b,fn,step=5,z=0){
+  let pts=[],n=max(1,Math.ceil(abs(a-b)/step));for(let j=0;j<=n;j++){const x=mix(a,b,j/n);pts.push(P(x,fn(x),z))}return pts;
+ }
+ function layer(a,b,y1,y2,fill,edge,w=1){poly([...samples(a,b,y1),...samples(b,a,y2)],fill,edge,w)}
+ function vein(a,b,fn,color,w){poly(samples(a,b,fn,4),null,color,w)}
+ function stratum(a,b,up,lo,n,tone,phase=0,wavy=0){
+  const R=randFn(11);
+  for(let k=1;k<n;k++){
+   let q=k/n,yy=x=>mix(up(x),lo(x),q)+wavy*(sin(x*.023+q*5)+sin(x*.058+1.2*q))*.52*sin(PI*q);
+   vein(a,b,yy,tone,k%2?1.25:2.15);
+   for(let i=0;i<(b-a)/52;i++){let x=a+((i*55+phase+R()*26)%(b-a));vein(x,min(b,x+4+R()*18),a=>yy(a)+2,'#ffecc628',1.4)}
+  }
+ }
+ function mark(x,y,txt,tx,ty,align=0){flags.push({x:F(x),y,txt,tx:F(tx),ty,align})}
+ function sideBlock(){
+  if(flat)return;
+  const o=top(1000);
+  const right=(d)=>P(1000,d,1);
+  const shape=[P(1000,o),right(tc(1000,1)),right(depth),P(1000,depth)];
+  ctx.save();poly(shape,grad(120,bottom,'#7c5045','#713936','#713127'));ctx.clip();
+  for(let i=0;i<20;i++){
+   let u=i*20;poly([P(1000,u),right(u)],null,'#ecad7925',1.8);
+  }
+  const lim=trans?97:ridge?152:isl?90:col?66:94;
+  poly([P(1000,o),right(tc(1000,1)),right(lim),P(1000,lim)],'#443e4a');
+  const sh=ridge||isl?o+12:34;
+  poly([P(1000,o),right(tc(1000,1)),right(sh),P(1000,sh)],ridge||isl?'#485866':'#855034');
+  for(let i=0;i<4;i++){let u=mix(o,sh,i/4);poly([P(1000,u),right(u)],null,'#ffc8993d',2)}
+  ctx.restore();
+  if((isl||ridge)&&o>0){poly([P(1000,0),right(0),right(tc(1000,1)),P(1000,o)],grad(100,259,'#157ca4','#095085'))}
+ }
+ function mantle(){
+   const under=grad(Y(45),bottom,'#a85237','#b14f30','#9f422c','#85392e');
+   const pts=[...samples(0,1000,top),[X(1000),bottom],[X(0),bottom]];
+   ctx.save();poly(pts,under);ctx.clip();
+   for(let q=0;q<31;q++){
+    let start=-90+q*17;
+    vein(0,1000,x=>start+sin((x+q*5)*.011+p*2)*16 +6*sin(x*.028+q*.06)+17*sin(q*.31+x*.004),q%2?'#ffcf8525':'#602d242e',1+q%4);
+   }
+   for(let i=0;i<320;i++){
+    let x=seed()*1000,y=seed()*320;oval(X(x),Y(y),seed()*4+.5,seed()*.95+.4,i%3===0?'#ffdeb72a':'#742e2948')
+   }
+   if(ridge)glow(500,Y(128),230,250,'#ffbe486e');
+   if(sub)glow(X(679),Y(145),184,115,'#ff8f3c72');
+   ctx.restore();
+ }
+ function plates(){
+  ctx.save();ctx.beginPath();ctx.rect(x0,0,1000-2*x0-dx,bottom);ctx.clip();
+  const lith=grad(Y(20),Y(222),'#756155','#6a514a','#513e43','#433942');
+  const crust=grad(Y(-75),Y(50),'#c39767','#eec18b','#d4975e','#ba724a');
+  const basalt=grad(Y(12),Y(125),'#7095a6','#365b75','#294b62');
+  const blueL=grad(Y(27),Y(247),'#52667c','#34485e','#304058');
+  if(sub){
+   const edge=slabEnd,wide=x=>47+15*sm((x-350)/170),lower=x=>dip(x)+wide(x),skin=x=>dip(x)+12+4*sm((x-370)/140);
+   let l=samples(0,edge,dip);
+   for(let j=1;j<=20;j++){let ang=PI*(j/20);l.push([X(edge)+19*sin(ang)-21*(1-cos(ang))*.5,Y(mix(dip(edge),lower(edge-21),.5*(1-cos(ang))))])}
+   l.push(...samples(edge-21,0,lower));
+   poly(l,blueL,'#1e3547',2.6);
+   ctx.save();ctx.clip();
+   layer(0,edge,dip,skin,basalt,'#233b4e',2);
+   stratum(0,edge,skin,lower,5,'#a9d8e121',creep,3);
+   for(let i=0;i<29;i++){
+    let v=(i*42+creep)%1110;if(v>=edge-35)continue;
+    poly([P(v,dip(v)+2),P(v+6,dip(v+6)+10),P(v+9,dip(v+9)+14)],null,'#a2d3de73',2);
+   }
+   for(let i=0;i<8;i++){
+    const x=60+i*103+(creep%103),y=dip(x)+30;
+    let k=cap((dip(x+10)-dip(x))/10,0,1);
+    poly([P(x-9,y-6-k*7),P(x,y),P(x-11,y+6-k*8)],null,'#bbd9e97d',3);
+   }
+   ctx.restore();
+   layer(boundary,1000,top,wedgeBottom,isl?blueL:lith,'#453b3b',2);
+   const cBottom=x=>min(wedgeBottom(x),isl?top(x)+14:mix(dipAt,34,sm((x-boundary)/157))+4*bump((x-690)/110)+3*cos(x/28));
+   layer(boundary,1000,top,cBottom,isl?basalt:crust,'#553f37',1.8);
+   stratum(boundary+2,1000,top,cBottom,isl?3:6,isl?'#8ec4da5c':'#854f356b',-creep*.35,isl?0:4);
+   stratum(boundary+23,1000,cBottom,wedgeBottom,5,'#deac7b38',-creep*.35,2.2);
+   if(!isl)vein(boundary+93,1000,top,'#3e784f',5);
+   vein(0,boundary,ocean,'#a9c6c4',2.7);
+   if(activeHot&&heat>.02)hotRock();
+  }else if(col){
+   const low=x=>moho(x)+45;
+   layer(0,1000,top,low,lith,'#453536',2);
+   stratum(0,1000,moho,low,5,'#ffbf9040',0,4);
+   layer(0,1000,top,moho,crust,'#623e38',2);
+   const fold=(q,x)=>mix(top(x),moho(x),q)+sin(q*PI)*elev*(2+15*bump((x-491)/200))*sin(x*.059+q*4+sin(x*.032+q))*.94;
+   for(let j=1;j<=9;j++){const q=j*.095;
+     layer(0,1000,x=>fold(q,x),x=>fold(q+.038,x),j%2?'#fadd9d8f':'#81423592');
+     vein(0,1000,x=>fold(q,x),'#80453199',1.7)
+   }
+   vein(0,1000,top,'#527440',4);
+   for(let j=0;j<5;j++){
+    const x=360+j*55+sin(j*5)*27;
+    poly([P(x,top(x)),P(x-21,12),P(x-50,41),P(x-69,moho(x-69))],null,'#5e402ead',2);
+   }
+  }else if(ridge){
+   let lo=x=>top(x)+thick(x);layer(0,1000,top,lo,blueL,'#284052',2);
+   layer(0,1000,top,moho,basalt,'#243e56',1.7);stratum(0,1000,moho,lo,5,'#bde8e925',0,2);
+   for(let side of [-1,1]){
+    for(let k=-5;k<16;k++){let dist=k*34+p*150,r=cap(dist,0,500),s=cap(dist+34,0,500);
+     if(s>r){const a=500+r*side,b=500+s*side;
+     layer(a,b,top,moho,k%2?'#90caddbb':'#284869b8','#1d35454d',1.1)}
+    }
+   }
+   if(activeHot){
+    glow(X(500),Y(124),120,183,'#ffb035c7');
+    const c=X(500);poly([[c-86,bottom],[c-44,Y(153)],[c-17,Y(95)],[c-6,Y(57)],[c-5,Y(top(500))],[c+5,Y(top(500))],[c+8,Y(60)],[c+24,Y(106)],[c+39,Y(167)],[c+84,bottom]],grad(Y(16),bottom,'#ff8130','#f98c36','#fdae461a'));
+    for(let j=0;j<15;j++){let a=(j*37+p*370)%176,x=c+sin(j*4)*a*.24,y=Y(a+32);
+     oval(x,y,2.5+2*seed(),6+seed()*6,'#ffdd78ce')}
+    poly([[c,Y(90)],[c+5,Y(60)],[c-1,Y(45)],[c,Y(top(500))]],null,'#ffdf6d',6)
+   }
+  }else{
+   layer(0,1000,top,()=>111,lith);stratum(0,1000,moho,()=>111,7,'#fadd9d40',0,4);
+   layer(0,1000,top,moho,crust);stratum(0,1000,top,moho,5,'#79453382',0,6);
+   vein(0,1000,top,'#517645',5);
+   poly([P(500,top(500)),P(500,119)],null,'#402f2a',5)
+  }
+  if(sub||ridge){
+   const fill=grad(Y(0),Y(87),'#43c9d9','#1686bb','#125e97','#174874');
+   let water=(a,b)=>{layer(a,b,()=>0,x=>max(0,top(x)),fill);
+    for(let j=0;j<60;j++){
+     let x=a+seed()*(b-a),deep=seed()*max(0,top(x));
+     if(deep>=2&&top(x+21)>deep&&x+21<=b)poly([P(x,deep),P(x+21,deep+.3)],null,'#a4f4ff33',1.5)
+    }
+   };
+   if(ridge||isl)water(0,1000);else water(0,557);
+  }
+  ctx.restore();
+ }
+ function hotRock(){
+   ctx.save();ctx.globalAlpha=heat;
+   const c=X(cone),a=Y(146),b=Y(-8);
+   glow(c,a,66,47,'#ffb341db');
+   for(let j=0;j<22;j++){
+    let d=seed()*44-22,y=117+seed()*45;oval(c+d*1.8,Y(y),3+seed()*2,5+seed()*3,'#ffad38');
+   }
+   let plume=[[c-8,a],[c-27,Y(117)],[c-16,Y(92)],[c-17,Y(72)],[c-10,Y(53)],[c-7,Y(35)],[c-14,Y(15)],[c-5,Y(top(cone))],[c+5,Y(top(cone))],[c+2,Y(24)],[c+9,Y(43)],[c+6,Y(66)],[c+21,Y(97)],[c+17,Y(123)],[c+8,a]];
+   poly(plume,grad(b,a,'#ff7532','#ed4816','#fd5e16','#ff9b24'),'#ed4c267c',2);
+   poly([[c+4,Y(99)],[c-5,Y(64)],[c,Y(47)],[c-5,Y(23)],[c,Y(top(cone))]],null,'#ffe282',5);
+   poly([[c-3,Y(67)],[c-31,Y(36)],[c-63,Y(17)]],null,'#ff8c34',4.5);
+   poly([[c,Y(65)],[c+34,Y(52)],[c+55,Y(24)]],null,'#ff9532',4);
+   for(let j=0;j<9;j++){let d=120-(j*19+p*350)%100;oval(c+sin(j*3)*6,Y(d),3,5,'#ffcf51')}
+   ctx.restore();
+ }
+
+ function surface(){
+  const water=sub||ridge;
+  if(flat&&!trans)return;
+  let r=randFn(868),n=112,m=28;
+  function point(u,z){
+   let h=tc(u,z);
+   let a=water?min(0,h):h;
+   if(trans&&topView)a=0;
+   return [X(u,z),Y(a,z),h,u,z]
+  }
+  function tint(a,b,c){
+   const h=(a[2]+b[2]+c[2])/3,x=(a[3]+b[3]+c[3])/3,z=(a[4]+b[4]+c[4])/3;
+   const light=cap((a[2]-b[2])*.87+(a[2]-c[2])*.5,-11,13);
+   let v=r(),k=light*1.6+v*5-2;
+   if(water&&h>0){
+    let q=cap(h/60),a=sin(x*.023+z*5+sin(x*.006))*2.7+3*sin(z*44)+v*3;
+    if(ridge)q=cap((h-11)/77);
+    return 'hsl('+(179+q*24+a*.27)+',78%,'+(54-q*18+z*4+a*.62)+'%)'
+   }
+   if(trans){
+    let vv=sin(x*.03+z*14)+sin(x*.009+z*6)*1.6;
+    return 'hsl('+(89-5*vv)+',32%,'+cap(52+vv*3+k*.68,31,73)+'%)'
+   }
+   if(h<-60+v*13&&(!isl||h<-64)){
+    return 'hsl('+(199+v*12)+',39%,'+cap(91+k*.85,68,99)+'%)'
+   }
+   if(h<-38+v*11&&(!isl||h<-16)){
+    return 'hsl('+(22+9*v)+','+(13+10*v)+'%,'+cap(40+k,19,73)+'%)'
+   }
+   if(h>-4&&water)return 'hsl(46,53%,'+(65+r()*13)+'%)';
+   if(col&&h<-27)return 'hsl(49,31%,'+cap(41+k,19,67)+'%)';
+   return 'hsl('+(108+sin(x*.024+z*5)*15)+','+(30+13*v)+'%,'+cap(44+k+5*cos(x*.03+z*4),20,72)+'%)'
+  }
+  function tri(a,b,c){
+    const color=tint(a,b,c);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=.87;ctx.stroke()
+  }
+  let prev=[];
+  for(let j=0;j<=m;j++){
+   let row=[];
+   for(let i=0;i<=n;i++){
+    let u=(i+(i===0||i===n||i===n/2?0:r()*.68-.34))*1000/n,z=1-(j+(j===0||j===m?0:r()*.6-.3))/m;
+    const pt=point(u,z);row.push(pt);
+    if(i&&j){
+     let A=prev[i-1],B=prev[i],C=row[i-1];
+     if((i+j)%2){tri(A,B,C);tri(C,pt,B)}else{tri(A,B,pt);tri(C,pt,A)}
+    }
+   }prev=row
+  }
+  if(water){
+   for(let j=0;j<185;j++){
+    let x=seed()*975,z=seed(),d=tc(x,z),a=P(x,0,z);
+    if(d>4&&tc(x+17,z)>1)poly([a,[a[0]+5+seed()*15,a[1]-.4]],null,'rgba(241,255,255,'+(.18+seed()*.42)+')',.9+seed()*1.3)
+   }
+   if(sub){
+    const outline=[];
+    for(let i=0;i<=55;i++){
+     let z=i/55;const u=438+6*sin(z*12);
+     outline.push(P(u,0,z))
+    }
+    poly(outline,null,'rgba(7,71,130,.3)',7);
+   }
+   if(ridge){
+    let axis=[];
+    for(let j=0;j<=65;j++)axis.push(P(500+3*sin(j*.71),0,j/65));
+    poly(axis,null,'#1749698c',5)
+   }
+  }
+  if(sub&&activeHot&&heat>.25){
+   const [x,y]=P(cone,tc(cone,.32)+4,.32);
+   if(tc(cone,.32)<-4){
+    ctx.save();ctx.globalAlpha=heat;
+    const wi=isl?.71:1;
+    glow(x,y,23*wi,13*wi,'#ff792396');
+    oval(x,y,9*wi,3,'#803216');oval(x,y-.6,6*wi,1.9,'#ffc548');
+    let plume=randFn(356);
+    for(let i=0;i<19;i++){
+     const a=(i/19+p*2)%1;
+     let r=(3+11*a)*wi;
+     circ(x+33*a*a+plume()*a*10,y-3-39*a*wi,r,'rgba(111,121,128,'+(.40*(1-a))+')')
+    }
+    ctx.restore()
+   }
+  }
+  if(trans){
+   const at=(u,v)=>P(u,topView?0:tc(u,v),v);
+   for(let side of [-1,1]){
+    let stream=[],sw=[];
+    for(let i=0;i<=120;i++){
+     let u=500+side*i*500/120,v=.5-side*shift+.037*sin((u-500)*.021)+.026*sin((u-500)*.04);
+     stream.push(at(u,v));sw.push(at(u,v+.002))
+    }
+    poly(stream,null,'#b9d39f',14);poly(stream,null,'#247ab0',9);poly(sw,null,'#5ed2e7',4);
+   }
+   let line=[];
+   for(let j=0;j<=95;j++)line.push(at(500,j/95));
+   poly(line,null,'#946844',9);poly(line,null,'#463d34',3);
+   if(p>.01)for(let side of [-1,1]){let a=at(500,.5-side*shift);circ(...a,6,'white','#185575',2)}
+  }
+ }
+ if(!topView){sideBlock();mantle();plates()}
+ surface();
+ if(flat&&sub&&activeHot&&heat>.5&&top(cone)<0){
+   glow(X(cone),Y(top(cone)),19,9,'#ff9120c9');oval(X(cone),Y(top(cone)),7,3,'#ff8c35')
+ }
+ if(!topView){
+  poly([[34,bottom],[X(1000),bottom],[X(1000,1),bottom-rise]],null,'#67343082',1.7)
+ }
+ function focus(x,y,level,r=1,halo=false){
+  let radius=5.65*r*zoom;
+  if(halo)circ(x,y,radius*1.9,quakeColors[level]+'50');
+  circ(x,y,radius,quakeColors[level],'#173146',1.8);
+  circ(x-radius*.2,y-radius*.25,radius*.35,'#ffffff5c')
+ }
+ if(layers.quake){
+  let r=randFn(646);
+  if(sub){
+   let dTarget=min(slabEnd-18,825);
+   for(let j=0;j<29;j++){
+    const x=396+j*12+r()*5;
+    if(x>dTarget)continue;
+    const a=dip(x)+r()*17-4,lev=(x<490?0:(x<592?1:2));
+    if(Y(a)<bottom-8)focus(X(x),Y(a),lev,.75+r()*.46,j%7===1);
+   }
+   for(let j=0;j<4;j++){let x=462+j*20+6*r();focus(X(x),Y(top(x)+9+16*r()),0,.72+r()*.24)}
+  }else if(trans){
+   for(let i=0;i<10+9*p;i++){
+    const z=.045+.9*r();
+    if(topView){
+     focus(X(500+(r()-.5)*17,z),Y(0,z),0,.82+r()*.4)
+    }else{
+     if(i<7)focus(X(500+r()*14-7),Y(10+i*6+r()*7),0,.8+r()*.3);
+     else {let pt=P(500+r()*10-5,0,z);circ(...pt,5.7*zoom,'#ffdb57','#725527',1)}
+    }
+   }
+  }else{
+   for(let j=0;j<9+9*p;j++){
+    let x=(col?341:437)+r()*(col?300:118);
+    let a=(col?mix(top(x),moho(x),.18+r()*.31):top(x)+3+r()*13);
+    focus(X(x),Y(a),0,.81+r()*.36,j%5===3)
+   }
+  }
+ }
+ ctx.restore();
+ function print(x,y,s,size=22,color='white',bold=750){
+  ctx.font=bold+' '+size+'px '+fonts;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(s,x,y+.5)
+ }
+ function box(x,y,w,h,r,fill,stroke){
+   ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,r);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fillStyle=fill;ctx.fill();
+   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke()}
+ }
+ function caption(x,y,s,smaller=false){
+  let fs=(smaller?17:20)*sz;
+  ctx.save();ctx.shadowColor='#371e14cc';ctx.shadowOffsetY=1;ctx.shadowBlur=3;
+  print(F(x),y,s,fs,'#fff7ea',650);ctx.restore()
+ }
+ if(layers.label){
+  if(!topView)caption(X(139),bottom-57,'연약권');
+  if(sub){
+   mark(X(boundary),Y(dipAt),'해구',X(343),flat?123:154);
+   let vx=X(cone,front||.32),vy=Y(tc(cone,.32),front?0:.32);
+   if(p>.35&&tc(cone,.32)<-1)mark(vx,vy,isl?'화산섬':'화산',X(525),flat?42:60);
+   else if(isl&&p>.35)mark(X(cone,.32),Y(0,.32),'해저 화산',X(533),89);
+   if(heat>.16&&activeHot)mark(X(cone-4),Y(92),'마그마',X(852),Y(147));
+   if(!small)mark(X(482),Y(dip(482)+30),'섭입하는 판',X(363),bottom-43);
+   if(flat&&!small&&!isl)caption(X(836),Y(12),'대륙 지각',true);
+  }else if(col){
+   mark(X(493,flat?0:.48),Y(tc(493,flat?front:.48),flat?0:.48),'습곡 산맥',X(395),flat?103:99);
+   mark(X(510),Y(moho(508)),'지각의 아래 경계',X(734),bottom-52)
+  }else if(ridge){
+   mark(X(500),Y(top(500)),'해령',X(504),flat?110:80);
+   if(activeHot)mark(X(498),Y(79),'마그마',X(673),bottom-45);
+   if(!small)mark(X(372),Y(top(372)+6),'해양 지각',X(247),Y(132))
+  }else{
+   mark(X(500,.81),Y(0,.81),'변환 단층',X(326,.77),Y(0,.82)-24);
+   if(!small||topView)mark(X(500,.5-shift),Y(0,.5-shift),'하천',X(638,.5),Y(0,.5)-54);
+  }
+ }
+ function tag({x,y,txt,tx,ty}){
+  const fs=20*sz,h=fs+15;ctx.font='750 '+fs+'px '+fonts;let w=ctx.measureText(txt).width+24;
+  tx=cap(tx,w/2+8,992-w/2);ty=cap(ty,h/2+5,bottom-h/2+8);
+  let line=[[x,y],[tx,ty]];
+  poly(line,null,'#ffffffbc',5);poly(line,null,'#254559',2.2);
+  circ(x,y,4.3*sz,'white','#26465d',2.2);
+  ctx.save();ctx.shadowColor='#113c5330';ctx.shadowBlur=5;ctx.shadowOffsetY=1;box(tx,ty,w,h,10,'#ffffffef','#1b46563d');ctx.restore();
+  print(tx,ty,txt,fs,ink)
+ }
+ flags.forEach(tag);
+ function handle(x,y,side,label,sign){
+   const col=side===0?'#125ca8':'#006e61';
+   const fs=22*sz,hh=43*sz;
+   ctx.font='770 '+fs+'px '+fonts;
+   let a=ctx.measureText(label).width+46*sz;
+   const ww=a+24*sz,cx=F(x);
+   let dir=sign*(mirror?-1:1);
+   ctx.save();ctx.translate(cx,y);if(trans)ctx.rotate(PI/2);ctx.scale(trans?sign:dir,1);
+   let l=-ww/2,r=ww/2-25*sz,h=hh/2;
+   const draw=()=>{
+    ctx.beginPath();ctx.moveTo(l+11,-h);ctx.lineTo(r,-h);ctx.lineTo(r,-h-5);ctx.quadraticCurveTo(r,-h-9,r+4,-h-6);ctx.lineTo(ww/2,0);ctx.lineTo(r+4,h+6);ctx.quadraticCurveTo(r,h+9,r,h+5);ctx.lineTo(r,h);ctx.lineTo(l+11,h);ctx.quadraticCurveTo(l,h,l,h-11);ctx.lineTo(l,-h+11);ctx.quadraticCurveTo(l,-h,l+11,-h);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#ffffffee';ctx.lineWidth=2.5;ctx.stroke();
+   };
+   if(!trans){
+    ctx.save();ctx.shadowColor='#17395c44';ctx.shadowBlur=7;ctx.shadowOffsetY=3;draw();ctx.restore();
+    for(let j=0;j<3;j++)for(let i=0;i<2;i++)circ(l+12*sz+i*6*sz,(j-1)*7*sz,1.7*sz,'#ffffffab');
+    ctx.restore();
+    print(cx-3*dir*sz,y,label,fs,'white',760);
+   }else{
+    ctx.restore();
+    const H=(small?88:74),W=20*sz;
+    ctx.save();ctx.translate(cx,y);ctx.scale(1,sign);
+    poly([[-W*.56,-H*.55],[W*.56,-H*.55],[W*.56,H*.14],[W*1.24,H*.14],[0,H*.59],[-W*1.24,H*.14],[-W*.56,H*.14]],col,'#f5ffff',3);ctx.restore();
+    box(cx+(side===0?-1:1)*(mirror?-1:1)*69*sz,y,72*sz,38*sz,10,col,'white');
+    print(cx+(side===0?-1:1)*(mirror?-1:1)*69*sz,y,label,fs);
+   }
+   hitTags.push({x:cx,y,sign:trans?sign:dir,side});
+ }
+ if(trans){
+  handle(X(204,.5),Y(0,.5+shift*.85),0,types[t].names[0],-1);
+  handle(X(779,.5),Y(0,.5-shift*.85),1,types[t].names[1],1);
+ }else{
+  let off=(ridge?1-p:p)*107;
+  handle(166+off,small?65:58,0,types[t].names[0],ridge?-1:1);
+  handle(842-off,small?65:58,1,types[t].names[1],ridge?1:-1)
+ }
+}
+
+let initial=true;let active='explore',kind=0,flat=false,mirror=false,progress=60,speed=1,playing=false,frame=0,pending=0;
+let layers={label:true,quake:true,magma:true};
+let which=0,results=tasks.map(()=>-1),tries=tasks.map(()=>0),summary=false;
+const all=s=>Array.from(document.querySelectorAll(s));
+function requestDraw(){if(pending)return;pending=requestAnimationFrame(()=>{pending=0;render()})}
+function press(b,value){b.setAttribute('aria-pressed',String(!!value))}
+function playLabel(){let mode=playing?'pause':progress===100?'reset':'play';$('play').innerHTML=ic(mode)+(playing?'멈춤':progress===100?'다시 재생':initial?'전체 재생':'재생')}
+function updatePosition(v){
+ const old=progress;progress=cap(v,0,100);let n=progress===100?100:min(99,round(progress));
+ $('move').value=n;$('move').style.setProperty('--fill',n+'%');$('percent').value=n+'%';
+ if((old===100)!==(progress===100))playLabel();requestDraw()
+}
+function pause(){if(frame)cancelAnimationFrame(frame);frame=0;playing=false;playLabel()}
+function start(){
+ if(playing){pause();return}
+ if(initial||progress>=100){initial=false;updatePosition(0)}
+ playing=true;playLabel();let last=performance.now();
+ function tick(time){
+  if(!playing)return;let elapsed=cap(time-last,0,150);last=time;
+  updatePosition(progress+elapsed*speed/125);
+  if(progress>=100)pause();else frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+function keyUpdate(){
+ $('key').hidden=!layers.quake;
+ const keyLabel=kind===4?'얕은 지진':'진원 깊이';
+ $('key').innerHTML=kind===4?'<span><em class="shallow"></em>'+keyLabel+(flat?'의 진앙':' · 단면은 진원, 지표는 진앙')+'</span>':
+  '<b>'+keyLabel+'</b><span><em class="shallow"></em>얕음</span><span><em class="mid"></em>중간</span><span><em class="deep"></em>깊음</span>';
+}
+function updateLab(){
+ const d=types[kind];$('sceneTitle').textContent=d.title;$('place').innerHTML=ic('pin')+d.loc;
+ $('observeQ').textContent=d.question;
+ $('hint').textContent=kind===4?'화살표를 위아래로 끌어 하천의 위치를 바꿔 보세요.':'화살표를 좌우로 끌거나 슬라이더를 움직여 보세요.';
+ all('.type').forEach((b,i)=>press(b,kind===i));
+ $('flat').innerHTML=ic('section')+(kind===4?'평면':'단면');
+ all('[data-view]').forEach((b,i)=>press(b,Number(flat)===i));press($('flip'),mirror);
+ $('hot').hidden=kind===2||kind===4;
+ all('[data-layer]').forEach(b=>press(b,layers[b.dataset.layer]));
+ keyUpdate();canvas.setAttribute('aria-label',d.title+' 모형. '+(mirror?'좌우 반전. ':'')+(flat?(kind===4?'평면':'단면'):'입체')+' 보기. 아래의 판 이동 슬라이더로 움직일 수 있습니다.');
+ updatePosition(progress);playLabel()
+}
+$('types').innerHTML=types.map((d,i)=>'<button class="type" data-kind="'+i+'">'+mini(i)+'<span><b>'+d.kind+'</b><small>'+d.pair+'</small></span>'+ic('check')+'</button>').join('');
+function setKind(i,go=false,rev=false){drag=null;pause();initial=!go;kind=i;mirror=rev;progress=go?82:60;if(go){layers={label:true,quake:true,magma:true};flat=true}
+ updateLab()
+}
+all('.type').forEach((el,i)=>el.onclick=()=>{if(kind!==i){setKind(i);if(innerWidth<680)$('lab').scrollIntoView({block:'start'})}});
+all('[data-view]').forEach((el,i)=>el.onclick=()=>{flat=i===1;updateLab()});
+all('[data-layer]').forEach(b=>b.onclick=()=>{const k=b.dataset.layer;layers[k]=!layers[k];press(b,layers[k]);keyUpdate();requestDraw()});
+$('flip').onclick=()=>{mirror=!mirror;updateLab()};
+$('move').oninput=e=>{initial=false;pause();updatePosition(Number(e.target.value))};
+$('move').onpointerdown=()=>pause();
+$('play').onclick=start;
+$('again').onclick=()=>{initial=false;pause();updatePosition(0)};
+$('speed').onclick=()=>{speed=speed===1?2:speed===2?.5:1;$('speed').textContent=speed+'×';$('speed').setAttribute('aria-label','재생 속도 '+speed+'배, 눌러서 변경')};
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*1000/box.width;
+ const handle=hitTags.slice().sort((a,b)=>abs(a.x-x)-abs(b.x-x))[0];
+ if(!handle)return;
+ initial=false;pause();drag={id:e.pointerId,sign:handle.sign,x:e.clientX,y:e.clientY,p:progress,w:box.width,h:box.height};
+ canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const q=kind===4?(e.clientY-drag.y)/drag.h:(e.clientX-drag.x)/drag.w;
+ updatePosition(drag.p+drag.sign*q*(kind===4?365:395))
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(drag&&drag.id===e.pointerId)drag=null});
+if(window.ResizeObserver)new ResizeObserver(requestDraw).observe(canvas);
+window.addEventListener('resize',requestDraw);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function show(tab){
+ active=tab;pause();
+ for(let id of ['explore','mission']){if(tab===id)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')}
+ $('lab').hidden=tab!=='explore';$('detective').hidden=tab==='explore';
+ if(tab==='explore'){updateLab()}else renderQuiz();window.scrollTo(0,0)
+}
+$('explore').onclick=$('home').onclick=()=>show('explore');$('mission').onclick=()=>show('mission');
+function modal(title,content){
+ pause();$('dialogTitle').textContent=title;$('dialogBody').innerHTML=content;
+ if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0
+}
+$('answer').onclick=()=>{const d=types[kind];modal('관찰 결과 · '+d.kind,'<div class="steps"><h3>'+d.lead+'</h3><p>'+d.why+'</p><p>'+d.mag+'</p><p class="note"><b>한 번 더</b>　'+d.try+'</p></div>')};
+$('guide').onclick=()=>modal('활동 안내와 모형 설명',$('howto').innerHTML);
+$('close').onclick=()=>$('dialog').close();
+$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){let b=$('dialog').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('dialog').close()}});
+$('qr').onclick=()=>{modal('수업용 QR 코드',$('share').innerHTML);
+ $('copy').onclick=async()=>{let copied=false;
+  try{await navigator.clipboard.writeText($('shareUrl').textContent);copied=true}catch{
+   const rg=document.createRange();rg.selectNodeContents($('shareUrl'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);try{copied=document.execCommand('copy')}catch{}
+  }
+  $('copy').textContent=copied?'링크를 복사했어요':'위 주소를 길게 눌러 복사하세요'
+ }
+};
+const root=document.documentElement;
+if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)$('fullscreen').hidden=true;
+$('fullscreen').onclick=async()=>{
+ try{
+ if(document.fullscreenElement||document.webkitFullscreenElement){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+ else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+ }catch{modal('전체 화면','<div class="steps"><p>현재 브라우저에서 전체 화면 전환이 제한됩니다. 별도 탭에서 열거나 브라우저의 전체 화면 기능을 이용해 주세요.</p></div>')}
+};
+for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{
+ let z=!!(document.fullscreenElement||document.webkitFullscreenElement);$('fullscreen').innerHTML=ic(z?'shrink':'expand');$('fullscreen').title=z?'전체 화면 종료':'전체 화면';$('fullscreen').setAttribute('aria-label',$('fullscreen').title);requestDraw()
+});
+function plot(id){
+ let s='',blue='#246ba7',bright='#0b8275',dark='#20405a';
+ function tx(x,y,v,n=22,c=dark,b=680,a='middle'){s+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-size="'+n+'" font-weight="'+b+'">'+v+'</text>'}
+ function pa(d,c='none',stroke='none',w=1,dash=''){s+='<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'}
+ function rec(x,y,w,h,c,r=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+ function dot(x,y,r,c,o='none'){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+o+'" stroke-width="2"/>'}
+ let aria='';
+ if(id===0||id===4){
+  const flipped=id===0;
+  aria=flipped?'해구 부근에서 진원 깊이가 약 20 km이고 서쪽으로 가면서 100, 200, 400 km를 넘는다.':'서쪽 P 쪽에서 동쪽 R 쪽으로 갈수록 진원이 깊어진다. Q는 해구이다.';
+  rec(82,65,555,305,'#eef5f8',5);rec(82,65,555,18,'#8ccce5');
+  if(flipped){pa('M82 80H334L369 93 412 80H637V65H82Z','#7ec7e8');tx(175,44,'서쪽 · B',24);tx(368,44,'해구',22,blue);tx(550,44,'동쪽 · A',24)}
+  else{pa('M82 65H320L356 84 390 64 458 57 500 58 543 48 637 51V81H390L355 91 310 80H82Z','#b5d49b');pa('M82 65H394L352 90 319 80H82Z','#7ec7e8');tx(180,40,'P',27);tx(353,40,'Q',27);tx(495,31,'R',27)}
+  for(let i=0;i<6;i++){let y=65+i*60;pa('M82 '+y+'H637','none','#99aec0',1.3,'5 6');tx(66,y+7,i*100,20,'#4b6478',600,'end')}
+  pa('M82 65V365H637','none',dark,2);
+  let pts=[[317,37],[326,40],[339,19],[348,51],[356,34],[380,63],[394,76],[410,95],[425,119],[448,136],[471,160],[475,177],[494,193],[512,224],[527,270],[545,306],[566,332],[573,368],[592,389],[603,419],[618,458]];
+  pts.forEach(([x,d],i)=>dot(flipped?720-x:x,65+.6*d,6.2,i%2?'#dc5230':'#ee7048','#9a361d'));
+  tx(366,406,'진원 깊이 (km)  ·  아래로 갈수록 깊음',20,'#486479',600);
+ }else if(id===1){
+  aria='경계 양쪽의 같은 거리에서 암석 나이는 같다. 경계에서 가장 가까운 곳은 2백만 년, 중간은 6백만 년, 바깥쪽은 천만 년이다.';
+  rec(71,46,555,306,'#f3f7f9',8);tx(60,28,'나이 (백만 년)',19,dark,620,'start');
+  for(let k=0;k<6;k++){let y=350-k*53;pa('M71 '+y+'H625','none','#bbccd5',1.3,'6 5');tx(50,y+7,2*k,19,'#3a5168',600)}
+  pa('M71 48V350H625','none',dark,2);pa('M348 49V355','none','#437487',2,'7 7');tx(348,32,'판 경계');
+  [10,6,2,2,6,10].forEach((v,i)=>{let x=120+i*91;rec(x-26,350-v*26.5,52,v*26.5,i<3?blue:bright,5);tx(x,338-v*26.5,v,23);tx(x,382,Math.abs(5-i*2)*20,20)});
+  tx(348,415,'경계에서 떨어진 거리 (km)',20);
+ }else if(id===2){
+  aria='과거 한 줄로 이어진 하천이 현재 단층의 왼쪽에서 위로, 오른쪽에서 아래로 어긋나 있다.';
+  for(let k=0;k<2;k++){
+   const off=15+k*332;rec(off,57,292,303,'#cfdfab',12);
+   s+='<g transform="translate('+off+' 57)">';
+   for(let j=0;j<6;j++){
+     pa('M0 '+(11+j*13)+' q26 -14 51 14t71 -5','none','#b2ca96',2);
+     pa('M292 '+(209+j*16)+'q-36 21-59 -6t-61 3','none','#b0c795',2);
+   }
+   for(let side of [0,1]){
+    let y=158+k*(side===0?-69:69);
+    let a=side===0?'M0 '+(y+5)+'q44 -27 77 -2t69 -3':'M146 '+y+'q35 -22 74 3t72 -5';
+    pa(a,'none','#397e9e',17);pa(a,'none','#68c5e9',11)
+   }
+   pa('M146 0V303','none','#774731',3,'7 6');s+='</g>';tx(off+146,37,k?'현재':'과거',24)
+  }
+  pa('M208 394h48','none','#774731',3,'7 6');tx(290,401,'단층',19);pa('M350 394h48','none','#499fc9',9);tx(430,401,'하천',19)
+ }else{
+  aria='가 지역은 높은 습곡 산맥과 두꺼운 대륙 지각, 화산 드묾. 나 지역은 해구와 대륙의 화산대, 깊은 지진도 존재.';
+  const rows=[['관찰 항목','(가)','(나)'],['지형','높은 습곡 산맥','해구와 해안 산맥'],['지각','두꺼운 대륙 지각','해양·대륙 지각'],['지진','얕은 지진 위주','깊은 지진도 발생'],['화산 활동','드묾','대륙에 화산대 발달']];
+  rows.forEach((row,i)=>{const y=15+79*i;rec(7,y,646,76,i===0?'#244966':i%2?'#edf4f8':'#f6f9fb',5);row.forEach((v,j)=>tx([83,284,530][j],y+46,v,i===0?24:21,i===0?'#fff':!j?blue:dark,i===0||!j?730:570))})
+ }
+ return '<svg class="plotdata" viewBox="0 0 660 427" role="img" aria-label="'+aria+'">'+s+'</svg>'
+}
+function count(){return results.filter((v,i)=>v===tasks[i].a).length}
+function renderQuiz(){
+ let d=tasks[which],n=count(),v=results[which],ok=v===d.a;
+ $('score').textContent=n+'/5';
+ if(summary){
+  $('detective').innerHTML='<div class="review panel"><h1>다섯 미션을 모두 해결했어요!</h1><p>두 경계를 골라 움직임과 지진 분포의 차이를 짝에게 설명해 보세요.</p>'+
+  types.map((t,i)=>'<article>'+mini(i)+'<div><b>'+t.kind+' · '+t.loc+'</b><p>'+t.lead+'</p></div></article>').join('')+'<div class="missionLinks"><button class="plain" id="replay">'+ic('reset')+'다시 풀기</button><button class="solid" id="return">자유 탐구</button></div></div>';
+  $('replay').onclick=()=>{results.fill(-1);tries.fill(0);which=0;summary=false;renderQuiz()};$('return').onclick=()=>show('explore');return
+ }
+ let indicators=tasks.map((task,i)=>'<button data-num="'+i+'" aria-label="미션 '+(i+1)+(results[i]===task.a?' 해결':'')+'" '+(i===which?'aria-current="step"':'')+' class="'+(i===which?'here ':'')+(results[i]===task.a?'done':'')+'">'+(results[i]===task.a?ic('check'):i+1)+'</button>').join('');
+ let choices=d.o.map((c,j)=>'<button class="choice '+(v===j?(ok?'correct':'wrong'):'')+'" data-choice="'+j+'" '+(ok?'disabled':'')+'><span class="num">'+(ok&&v===j?ic('check'):j+1)+'</span><span>'+c+'</span></button>').join('');
+ let feed=ok?'<b>맞았어요!</b>'+d.sol:v>=0?'<b>단서를 다시 살펴보세요.</b>'+d.hint[v]:'자료에서 판단 근거를 찾고 답을 한 가지 골라 보세요.';
+ $('detective').innerHTML='<div class="missionHead"><h1><span>미션 '+(which+1)+'</span>'+d.title+'</h1><div class="dots">'+indicators+'</div></div>'+
+ '<div class="missionLayout"><article class="plot panel"><div class="cardtitle"><b>'+d.caption+'</b><span>가상 자료</span></div>'+plot(which)+'<p>'+d.desc+'</p></article>'+
+ '<article class="quiz panel"><h2>'+d.q+'</h2><div class="answers">'+choices+'</div><div id="feedback" aria-live="polite" class="feedback '+(ok?'good':v>=0?'retry':'')+'">'+feed+'</div><div class="missionLinks">'+(ok?'<button id="compare" class="plain">'+ic('cube')+'모형 확인</button><button id="next" class="solid">'+(n===5?'탐구 마무리':'다음 미션')+'</button>':'<button class="plain" id="backToLab">'+ic('globe')+'자유 탐구로 돌아가기</button>')+'</div></article></div>';
+ all('[data-num]').forEach((b,i)=>b.onclick=()=>{which=i;renderQuiz()});
+ all('[data-choice]').forEach((b,i)=>b.onclick=()=>{results[which]=i;tries[which]++;renderQuiz();let f=$('feedback');if(f.getBoundingClientRect().bottom>innerHeight)f.scrollIntoView({block:'nearest'});if($('next'))$('next').focus({preventScroll:true});else all('[data-choice]')[i].focus({preventScroll:true})});
+ if(ok){
+  $('compare').onclick=()=>{setKind(d.link,true,!!d.flip);show('explore')};
+  $('next').onclick=()=>{if(n===5)summary=true;else do{which=(which+1)%5}while(tasks[which].a===results[which]);renderQuiz();window.scrollTo(0,0)}
+ }else $('backToLab').onclick=()=>show('explore')
+}
+updateLab();render();
+
+</script></body></html>
