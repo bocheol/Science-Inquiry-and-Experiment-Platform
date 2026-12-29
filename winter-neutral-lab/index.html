@@ -1,0 +1,182 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c3349"><title>중화 실험실 · 수요일 통합과학 2</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f6fa;color:#12334b;font:16px/1.52 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;--green:#006e66;--line:#ccdae4;--light:#e5f5f0}button{font:inherit;font-weight:720;font-size:16px;color:inherit;border:1px solid var(--line);background:white;min-height:46px;border-radius:12px;cursor:pointer;padding:8px 14px;touch-action:manipulation;transition:background .15s}button:hover:not(:disabled){background:#e6f5f1;color:#005e57}button:active:not(:disabled){transform:translateY(1px)}:focus-visible{outline:3px solid #e79a19;outline-offset:2px}button:disabled{opacity:.42;cursor:default}button.active,.soft{background:#e0f5ef;color:var(--green);border-color:#108675;box-shadow:inset 0 0 0 1px #108675}button.solid{background:#006e66;color:white;border-color:#006e66}button.solid:hover:not(:disabled){color:white;background:#00574f}header{background:white;border-bottom:1px solid var(--line)}.top,main{max-width:1300px;padding:0 23px;margin:auto}.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px;gap:8px}.logo,.icons,.row,.heading,.move,.btns,nav,.adjust,.caption{display:flex;align-items:center;gap:8px}.logo{font-size:21px;font-weight:850;letter-spacing:-.7px}.icons{justify-self:end}.icons button{display:grid;place-items:center;padding:5px;width:43px;min-height:43px;font-size:17px}nav{padding:4px;background:#edf3f6;border-radius:14px;gap:2px}nav button{background:none;border:none;min-height:39px;color:#526c7e}nav button.active{background:white;box-shadow:0 2px 5px #233e5914}#score,#rc{display:inline-block;font-size:14px;font-weight:780;color:#00695d;background:#d9f1ec;padding:1px 6px;border-radius:7px}main{padding-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(21px,2.1vw,30px);line-height:1.3;letter-spacing:-.7px}h2{font-size:19px;letter-spacing:-.4px}.heading,.move,.caption{justify-content:space-between}section>.heading,section>h1{margin:18px 0 11px}section>.heading .link,#more{padding:0;min-height:34px;border:none;background:none;color:var(--green);white-space:nowrap}#more{min-height:22px;text-decoration:underline;font-size:inherit}.setup{display:grid;grid-template-columns:.98fr 1.1fr;gap:28px}.caption{font-weight:750;margin-bottom:6px}.caption span,small,.fine{color:#4d6579;font-size:14px;font-weight:550}.row button{flex:1;padding:6px 2px}.stage{display:grid;grid-template-columns:25fr 43fr 32fr;gap:12px;margin-top:14px}article,dialog{border:1px solid var(--line);border-radius:18px;background:white;min-width:0;padding:16px}article .heading{margin-bottom:9px}article .heading b{color:#006a5e;font-size:15px}#glass,#ionpic,.charges,.beaker,.particles{display:flex;flex-direction:column}#glass,#ionpic{align-items:center;justify-content:center;flex:1}#glass svg{width:100%;max-height:244px}#ionpic{background:#f1f7fb;border-radius:12px}svg{display:block;width:100%}.logo svg,.icons svg{width:auto}.beaker{text-align:center;background:linear-gradient(#fff,#f1f8fc)}#color,.bottom{padding-top:8px;font-weight:740;text-align:center}#four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.count{padding:4px 1px;border-radius:8px;text-align:center;font-size:15px}#four strong{display:block;font-size:21px}.bottom{font-size:15px;color:#304e69}#bal{flex:1;display:flex;flex-direction:column;justify-content:space-around}.barhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;gap:4px}.barhead b{font-size:23px}.units{display:flex;gap:3px;margin:4px 0 7px}.unit{flex:1;display:grid;place-items:center;color:white;font-weight:780;font-size:16px;height:26px;border-radius:5px;background:#eef2f5}.math{font-size:15px;font-weight:620}.net{margin-top:10px;background:#e3f5ef;color:#006758;font-weight:780;border-radius:10px;padding:9px;text-align:center;font-size:18px}.warn{background:#fff0da;color:#974317}.move{gap:15px;padding:13px 16px;border:1px solid #bddbd4;border-radius:16px;background:#e6f5f0;margin-top:12px}.btns{flex-shrink:0}.btns button{padding:10px 18px;min-height:51px}#info,#phint{font-weight:710;color:#144f49;font-size:16px}.fine{margin:10px 3px}.pBox{margin-top:18px}.pGrid,.qGrid,.charts{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}.pGrid>div{padding:16px}.pGrid h2{margin-bottom:12px}.adjust{justify-content:center;gap:20px}.adjust button{font-size:25px;min-width:55px}.adjust b{font-size:20px}#pbal .units{margin-bottom:18px}.qGrid{padding:16px;margin-top:18px;align-items:start}.qGrid h2{font-size:22px;margin:12px 0 16px}.qGrid article{padding:22px}.qGrid .visual{background:#f1f7fb;padding:18px;border-radius:14px}.qGrid p{margin-top:12px}#quiz .answer{display:block;text-align:left;width:100%;margin:10px 0;min-height:53px;font-size:17px}.feedback{padding:14px;border-radius:12px;background:#dbf3eb;color:#006558;font-weight:650}.feedback.no{background:#fff0da;color:#883b04}.qfoot{text-align:right;margin-top:12px}.center{text-align:center}.finish{margin:40px auto;max-width:650px;padding:38px}.finish h1,.finish p{margin-bottom:18px}#quiz .dots{display:flex;gap:8px}.dots button{min-width:45px;padding:6px}#quiz .dots .past{color:#006857;background:#e1f6ed}dialog{width:min(810px,94vw);color:inherit;padding:22px;max-height:92dvh}dialog::backdrop{background:#0b284988}dialog .heading{margin-bottom:12px}dialog p{margin:10px 0}dialog img{max-width:100%}a{color:var(--green);overflow-wrap:anywhere}.charts{gap:10px}.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px;text-align:center;margin:12px 0}td,th{padding:9px 6px;border-bottom:1px solid #d4e0e9}th{background:#17384f;color:#fff;font-weight:680}td{background:white}tr:nth-child(even) td{background:#f6fafc}.spark{animation:drop .6s ease-out both}@keyframes drop{0%{opacity:0;transform:translateY(20px)}40%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}.changed{animation:flash .55s}@keyframes flash{40%{outline:3px solid #e19f34;transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:1050px){main,.top{padding-inline:14px}.setup{gap:16px}.stage{gap:8px}article{padding:11px}.btns button{padding:8px 12px}.qGrid{gap:12px;padding:0}.math,.bottom,#four b{font-size:14px}.barhead b{font-size:20px}#info{font-size:15px}.unit{height:23px}.caption span{font-size:13px}}
+@media(min-width:901px) and (max-height:800px){.top{min-height:62px}section>.heading{margin:8px 0}.stage{margin-top:10px}article{padding:11px}.move{margin-top:9px;padding:9px 12px}#glass svg{max-height:205px}#ionpic svg{max-height:180px}#four strong{font-size:17px}.count{padding:2px 1px}#four{margin-top:7px}.fine{margin-top:6px}}
+@media(max-width:900px){.top{grid-template-columns:auto 1fr auto}.logo{font-size:17px}.logo svg{width:29px}nav{justify-self:center}nav button{padding-inline:9px;font-size:15px}.icons{gap:4px}.icons button{width:38px;min-height:40px}.stage{grid-template-columns:36fr 64fr}.charges{grid-column:1/-1;display:grid;grid-template-columns:140px 1fr;align-items:center;gap:8px 15px}.charges .heading{grid-row:1;margin:0}.charges .net{font-size:16px;margin:0}.charges #bal{grid-row:1/3;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}#glass svg{max-height:220px}.setup{grid-template-columns:1fr 1fr}.caption{font-size:14px}.caption span{font-size:12px}.btns button{padding-inline:10px;font-size:15px}.pGrid{gap:7px}.qGrid article,.pGrid>div{padding:11px}}
+@media(max-width:730px){.top{grid-template-columns:1fr auto;padding:8px 12px}nav{grid-row:2;grid-column:1/-1;width:100%}nav button{flex:1;padding:7px 0;font-size:14px}.setup,.qGrid,.pGrid,.charts{grid-template-columns:1fr}.setup{gap:10px}.stage{grid-template-columns:1fr}.charges{display:block}.charges .heading{margin-bottom:10px}.charges #bal{gap:10px}.move{align-items:stretch;flex-direction:column;gap:10px;padding:11px}.btns button{flex:1;font-size:14px;padding-inline:3px}.beaker{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px}.beaker .heading{flex-direction:column;align-items:center}.beaker #glass{grid-row:1/3;grid-column:2}.beaker svg{height:138px}h1{font-size:19px}.heading .link{font-size:14px}#color{padding:0}.caption span{font-size:13px}main{padding:0 10px}.barhead b{font-size:18px}.math{font-size:13px}.unit{font-size:12px;height:19px}.units{gap:2px}section>.heading{margin-top:11px}.dots{justify-content:center}.qGrid{margin-top:8px}#quiz>.heading{flex-wrap:wrap}.pGrid>div{padding:3px}.qGrid .visual{padding:8px}dialog{padding:12px}table{font-size:14px}#four{gap:3px}dialog td,dialog th{white-space:nowrap}}
+</style></head>
+<body><header><div class="top"><strong class="logo"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#10364c"/><g stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round"><path d="M13 7h10m-8 1v8L8 27q0 2 2 2h16q3 0 2-3l-7-10V8"/></g><path d="M14 21h8l4 6H10Z" fill="#6ee7c1"/></svg>중화 실험실</strong><nav><button id="labTab">자유 실험</button><button id="quizTab">추리 미션 <span id="score">0/5</span></button><button id="puzzleTab">전하 퍼즐</button></nav><div class="icons"><button id="help" aria-label="도움말">?</button><button id="qr" aria-label="접속 QR 코드">QR</button><button id="full" aria-label="전체 화면"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div></header>
+<main><section id="lab">
+<div class="heading"><h1>이온이 줄면 전하의 균형은 어떻게 될까?</h1><button class="link" id="record">관찰 기록 <span id="rc">0</span> ↗</button></div>
+<div class="setup">
+<div><div class="caption">농도 조건 <span id="rule"></span></div><div class="row"><button id="condA">A 같은 농도</button><button id="condB">B 염산 2배</button></div></div>
+<div><div class="caption">염산 부피 (mL) <span id="base"></span></div><div class="row" id="vols"></div></div>
+</div>
+<div class="stage">
+<article class="beaker"><div class="heading"><h2>혼합 용액</h2><b id="stageName"></b></div><div id="glass"></div><div id="color"></div></article>
+<article class="particles"><div class="heading"><h2>이온 모형</h2><b id="total"></b></div><div id="ionpic"></div><div id="four"></div><div class="bottom" id="reaction"></div></article>
+<article class="charges"><div class="heading"><h2>전하 균형</h2><small>단위 e</small></div><div id="bal"></div><div id="net"></div></article>
+</div>
+<div class="move"><div id="info" aria-live="polite"></div><div class="btns"><button id="one" class="solid">한 쌍 반응</button><button id="all" class="soft">끝까지 반응</button><button id="reset">다시 섞기</button></div></div>
+<p class="fine">초기 온도 20℃ · 총 60 mL · 한 쌍이 반응할 때마다 1℃ 오르는 수업용 모형입니다. <button id="more">모형의 가정 보기</button></p>
+</section>
+<section id="quiz" hidden></section>
+<section id="puzzle" hidden><h1>이온 개수가 달라도 균형을 맞출 수 있을까?</h1><p>Ca²⁺ 카드 2개가 있습니다. Cl⁻ 카드를 조절해 전체 전하를 0으로 만드세요.</p>
+<article class="pBox"><div class="pGrid"><div><h2>칼슘 이온과 염화 이온</h2><div id="cards"></div>
+<div class="adjust"><button id="dec" aria-label="염화 이온 한 개 빼기">−</button><b id="cl"></b><button id="inc" aria-label="염화 이온 한 개 추가">＋</button></div></div><div><h2>전하 비교 <small>단위 e</small></h2><div id="pbal"></div><div id="pnet"></div></div></div>
+<div class="move"><div id="phint" aria-live="polite"></div><div class="btns"><button id="check" class="solid">균형 확인</button><button id="again">처음으로</button></div></div>
+<p class="fine">전하를 계산하기 위한 가상 카드입니다. 전하가 불균형한 배열은 실제 수용액을 나타내지 않습니다.</p></article></section>
+</main>
+<dialog id="dlg"><div class="heading"><h2 id="dt"></h2><button id="close">닫기</button></div><div id="dc"></div></dialog>
+<template id="share"><div class="center"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA1wAAANcCAIAAADEhzmTAAARKUlEQVR42u3YwQ3jKhRAUfLlAqiDPqiaPqiDDpjFrL8UhUmeMefsI+xn7FzxmnMmAADO9p8RAAAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAHzfZQTvy6Uaws2N3kKe72nrer7P/ubseL+nPSPuvzeSk0IAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAIBnuIzgN0ZvhvCmXOp2zyjqmqPW3fFdiFp35Rmdtiej7ve0Pel/geSkEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQA4H2XEdxfLnW7ax69HfWMdrzflX21cr9R+znqGUXN6rR1/S/4TpKcFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAHzDZQSwLpcasu7ozfB/8IxW5hy1N6L2lTlDclIIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgDwJJcRwF+51I9/O3oLWXdF1DWvrLujqPs9bV8ByUkhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCADAN1xGcH+jN0PwfP+5XOpR667MOeqaT7vf056R/wWSk0IAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAID7u4zgN3KphsA/3xujt5BrXlk36n6t++x1/S9AclIIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgDwDa85pynApnKpIeuO3ra73x2vmWfvZ0hOCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAO7vMoLfyKUaws2N3gyBx7y/Uft5ZVanvYNR+2rHOdtXyUkhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCABAlNec0xR+IJcasu7ozTU/2MqsdtzPPHtPruyr094F38n7743kpBAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAOAZXnNOU3hTLjVk3dHbdve7cs1Rc97xGZ32Hp32Lpx2ze732d9n38nkpBAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAGBHrzmnKfxALjVk3dGba/7Bujvuqx33xmlOe0beQc+X5KQQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBADgbi4jeF8uNWTd0dt21xw155VZ7WjH+43azzvOyjfHN8c3h+SkEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAINZrzmkKN5dL/fi3o7ft1o2a1YrT5nzaexTltOd72jdnx+frPUpOCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAE7zmnOawptyqYZwc6M3e+PBc456Rqfdr/fX++sdTE4KAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAotAIAAAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAOCvywj4P6O3o+43l7rdrFyzffWN3572jHb8xq48I+8vyUkhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCADA+y4jeN/o7ePf5lK3WzdK1KzsSXvjSbOK2lf+F+6/r3b8xvpfSE4KAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAAorzmnKbwplyqIbxp9GZv3HxWUft55X5d87PfQe/Rs/ek/6PkpBAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAGBHlxH8xuhtu2vOpYb8NmrOK9ccte6OszrtPfLduP/97vju73jNp72/yUkhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCADAM1xG8Bu51I9/O3oLWTfKjvcb9XyjrnnH9+i0/XzadwPv/t2+sclJIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAwDO85pym8AO51JB1R29HzWrlfnd8RlGzAu/vvtd82n8KyUkhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCADAitec0xTelEv9+Lejt+2uOcrKrHa8X3N+9qx8r1yz/4XYb86O729yUggAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCAHAflxE82+htu2vOpW43q5Vr3vEZRc3qtOe747qn7SvfSd/J5KQQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBADg2S4jeLZc6se/Hb0dta7ne/85r1xz1LpRszrtXYjaGzvO2TeW5KQQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBADgfZcR3F8u9ePfjt6se/N1d9xXp71HO4rak1Fz3vH57njNO+6rHb/PyUkhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCADAfbzmnKYAKaVc6se/Hb1tt+6Os3LNv+F+fa/u9oxOe77JSSEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAMB9XEbwvlyqIdzc6G27veGafTe+MeeVdX3rvEdP+j6TnBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACsuIzgN0ZvhvCmXKr7db///D1a+W3UNUd9c07bk6d926Oe747vUXJSCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFBoBAACXEdxfLnW7ax69eXA/mNXK3jhtXfv52fe7sjd2/Mae9r2K+uYkJ4UAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEShEQAAcBkBxMqlWhc23RujN7P6wax8N5KTQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAgCiXEcC60dt215xLDbnflXV3fEanzfm09/e0/ewbm5wUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAnOYygvsbvRnCzeVSQ57vyrqn3W/UrKLm7Ht1/znv+O77L0tOCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAE7zmnOawptyqYZwc6O3o/aG+/X+2htn7quo5xu1N3a83+SkEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQA4Blec05TAABITgoBABCFAACIQgAARKERAAAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAEAUAgAgCgEAEIUAAIhCAABEIQAAohAAAFEIAIAoBABAFAIAIAoBABCFAACIQgAARCEAAKIQAABRCACAKAQAQBQCACAKAQAQhQAAiEIAAEQhAACiEAAAUQgAgCgEAODL/gByBO3FLknJSQAAAABJRU5ErkJggg==" alt="학생용 QR" width="290"><p><a href="https://neutral-lab-kr-2027.onrender.com/">https://neutral-lab-kr-2027.onrender.com/</a></p><a href="https://neutral-lab-kr-2027.onrender.com/neutral-lab.zip">오프라인 실험실 내려받기</a></div></template>
+<script>const colors=['#AF3D19','#87490A','#185DBC','#116F64','#773D9E'];
+const pale=['#FFDFD0','#FFECAF','#CCE5FF','#BCEFE1','#E4D2FA'];
+const labels=['H⁺','Na⁺','OH⁻','Cl⁻','Ca²⁺'];
+const svg=(w,h,body,title)=>'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 '+w+' '+h+'" style="font-family:Pretendard,Malgun Gothic,sans-serif">'+body+'</svg>';
+const tx=(x,y,s,z=20,c='#16344B',b=700,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-weight="'+b+'" font-size="'+z+'" text-anchor="'+anchor+'" fill="'+c+'">'+s+'</text>';
+const line=(x,y,X,Y,c='#B3C8D6',w=2)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+function calc(b,a,n=0){
+ let h=a*(1+b),o=6-a,max=Math.min(h,o),counts=[h-n,o,o-n,h],pos=h+o-n,acid=h-o,done=n===max;
+ return {a,b,n,h,o,max,done,counts,pos,num:2*pos,temp:20+n,acid,kind:acid>0?'산성':acid<0?'염기성':'중성',dye:acid>0?'노랑':acid<0?'파랑':'초록'}
+}
+function token(i,x,y,r=22){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+pale[i]+'" stroke="'+colors[i]+'" stroke-width="2"/>'+tx(x,y+r*.27,labels[i],r*(i===4?.69:i>0?.78:.86),colors[i],800)
+}
+function ions(v,hero=false){
+ const w=600;let g=rect(0,0,600,300,'#F1F7FB',14),indices=[0,1,2,3];
+ for(let sign of [0,1]){
+  let x=sign?310:10,y=sign?169:42;
+  g+=tx(20,y-13,(sign?'음이온':'양이온')+'   '+v.pos+'개',20,'#213D56',720,'start');
+  g+=tx(580,y-13,'전하 합  '+(sign?'−':'+')+v.pos+'e',20,sign?'#126E75':'#AB4210',780,'end');
+  let ls=[];for(let i of indices.slice(sign*2,sign*2+2))for(let j=0;j<v.counts[i];j++)ls.push(i);
+  let cols=ls.length>8?6:Math.min(8,ls.length),r=ls.length>8?20:28;
+  ls.forEach((i,k)=>{let x=300+(k%cols-(Math.min(cols,ls.length-Math.floor(k/cols)*cols)-1)/2)*Math.min(75,550/cols);
+   g+=token(i,x,y+(ls.length>8?23+Math.floor(k/cols)*46:43),r)});
+ }
+ g+=line(18,129,582,129,'#C1D4DD',1)+rect(0,262,600,38,'#DBEEEC',8)+tx(300,288,'전체 이온 '+v.num+'개     ·     알짜 전하 0',22,'#075F56');
+ return svg(w,300,g,'전하 합은 +'+v.pos+'e와 −'+v.pos+'e. 전체 이온 '+v.num+'개')
+}
+function graph(b,seen=[1,2,3,4,5],current=0){
+ let c=b?'#913D99':'#00776B',x=i=>20+100*i,y=t=>230-42*(t-20);
+ let g=rect(0,0,600,300,'#F5F9FC',15)+tx(20,28,'최고 온도 (℃)',19,'#3C556D',700,'start')+tx(570,28,b?'B  염산 2배':'A  같은 농도',20,c,800,'end');
+ for(let t=20;t<=24;t++){g+=line(74,y(t),566,y(t),'#CEDCE6',1.3)+tx(49,y(t)+6,t,18)}
+ let last;
+ for(let j=1;j<=5;j++){let v=calc(b,j),t=20+v.max;g+=tx(x(j),257,10*j,18);
+ if(!seen.includes(j)){last=null;continue}
+ if(last)g+=line(x(j-1),y(last),x(j),y(t),c,4);
+ last=t;}
+ for(let j of seen){let v=calc(b,j),t=20+v.max;g+='<circle cx="'+x(j)+'" cy="'+y(t)+'" r="'+(current===j?10:7)+'" stroke="white" stroke-width="2" fill="'+c+'"/>'+tx(x(j),y(t)-13,t,21,c,800)}
+ return svg(600,300,g+tx(315,288,'염산 부피 (mL)',19),'염산 부피에 따른 최고 온도 그래프')
+}
+function cup(key,dye='',temp=20,caption='',water=false){
+ const fill=({'초록':['#B6F5BC','#26B968','#087458'],'파랑':['#ADD9FF','#2682DA','#004591'],'노랑':['#FFF3A2','#F1C923','#DB910A']})[dye]||['#F5FBFF','#D6EAF5','#B8D5E6'];
+ const grad=(name,stops,vr=false)=>'<linearGradient id="'+key+name+'" '+(vr?'x2="0%" y2="100%"':'')+'>'+stops.map((c,i)=>'<stop offset="'+(100*i/(stops.length-1))+'%" stop-color="'+c+'"/>').join('')+'</linearGradient>',url=n=>'url(#'+key+n+')';
+ let g='<defs>'+grad('water',fill,true)+grad('glass',['#B4D1DD','#FFFFFF','#E3F0F8','#C3DCE9','#92B3C4'])+grad('rod',['#618395','#E7F1F7','#FFFFFF','#ACC2CF','#587388'])+'</defs>';
+ g+='<ellipse cx="175" cy="335" rx="138" ry="16" fill="#124462" opacity=".12"/><path d="M41 98Q22 97 15 83L57 84 Q180 58 309 88 L302 308 Q301 336 172 336 Q48 336 46 308Z" fill="'+url('glass')+'" opacity=".8" stroke="#628296" stroke-width="3"/><ellipse cx="174" cy="91" rx="134" ry="18" stroke="white" stroke-width="4" fill="#F9FCFF"/>';
+ g+='<path d="M52 166 Q180 146 298 166 L293 304 Q281 327 172 327 Q70 327 55 305Z" fill="'+url('water')+'"/><ellipse cx="175" cy="166" rx="123" ry="14" fill="'+fill[0]+'" stroke="#7C9FAC" stroke-width="1.2"/>';
+ g+=rect(204,36,25,248,url('rod'),12)+rect(213,135-(temp-20)*12,7,151+(temp-20)*12,'#D64C28',3)+'<circle cx="216.5" cy="279" r="11" fill="#D64C28"/>';
+ for(let i=0;i<9;i++)g+=line(206,135-i*6,210+(i%2?0:3),135-i*6,'#466578',1.3);
+ g+=rect(145,7,144,58,'#123049',13)+tx(217,47,temp+' ℃',34,'white',760);
+ g+='<path d="M42 94Q174 125 306 94" stroke="white" stroke-width="6" fill="none"/><path d="M43 98Q175 128 305 98" stroke="#7F9FAB" stroke-width="2" fill="none"/><path d="M69 124L72 293Q77 312 101 313M285 116L281 284" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="8" opacity=".7"/>';
+ for(let i=0;i<8;i++)g+=line(89,134+i*21,103+(i%2?10:0),134+i*21,'#466577',2);
+ if(water)g+='<g class="spark">'+rect(103,197,143,68,'white',25)+tx(174,242,'+ H₂O',33,'#00685B')+'</g>';
+ if(caption)g+=tx(175,385,caption,25);
+ return g
+}
+function cover(){return svg(820,720,'<defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#FBFEFF"/><stop offset="100%" stop-color="#CCE7EF"/></linearGradient></defs>'+rect(0,0,820,720,'url(#sky)')+'<path d="M0 448L820 402V720H0Z" fill="#DDEEF3"/><g transform="translate(25 134) scale(1.12)">'+cup('cov1','',23,'혼합 용액 A')+'</g><g transform="translate(419 134) scale(1.12)">'+cup('cov2','',23,'혼합 용액 B')+'</g>'+tx(410,654,'BTB 용액을 넣기 전',27,'#375B6C'),'혼합 용액 A와 B 모두 23도')}
+
+
+const $=id=>document.getElementById(id),steps=[1,2,3,4,5];
+let a=2,b=0,n=0,busy=false,logs=new Map();
+const active=(el,val)=>{el.classList.toggle('active',!!val);el.setAttribute('aria-pressed',String(!!val))};
+const table=rows=>'<div class="tableWrap"><table>'+rows.map((r,j)=>'<tr>'+r.map(c=>j?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table></div>';
+function bars(p,m,f,g,len){
+ return [p,m].map((z,i)=>{let s=i?'−':'+',clr=i?'#106868':'#AC411A';
+ return '<div><div class="barhead" style="color:'+clr+'">'+(i?'음전하 합':'양전하 합')+'<b>'+s+z+'e</b></div><div class="math">'+[f,g][i]+'</div><div class="units">'+Array.from({length:len},(_,k)=>'<span class="unit" '+(k<z?'style="background:'+clr+'">'+s:'>')+'</span>').join('')+'</div></div>'}).join('')
+}
+function net(p,m){
+ const q=p-m;return '<div class="net '+(q===0?'':'warn')+'">알짜 전하　'+(q===0?'0':(q>0?'+':'−')+Math.abs(q)+'e')+'</div>'
+}
+$('vols').innerHTML=steps.map(j=>'<button data-vol="'+j+'" aria-label="염산 '+j*10+' mL">'+j*10+'</button>').join('');
+function draw(flash=false){
+ let v=calc(b,a,n),[h,na,oh,cl]=v.counts,done=v.done;
+ active($('condA'),!b);active($('condB'),b);for(let el of $('vols').children)active(el,+el.dataset.vol===a);
+ $('base').textContent='NaOH 수용액 '+(60-10*a)+' mL';
+ $('rule').textContent='10 mL당 H⁺ '+(b+1)+'개 · OH⁻ 1개';
+ $('stageName').textContent=done?'반응 완료':n?'반응 중':'반응 전';
+ $('glass').innerHTML=svg(350,351,cup('mix',done?v.dye:'',v.temp,'',flash),'온도 '+v.temp+'도');
+ $('color').innerHTML=done?'BTB '+v.dye+' · '+v.kind+'<br><small>최고 온도 '+v.temp+'℃</small>':'BTB 첨가 전<br><small>반응한 쌍 '+n+'쌍</small>';
+ $('ionpic').innerHTML=ions(v);
+ $('total').textContent='총 '+v.num+'개';
+ $('four').innerHTML=v.counts.map((z,i)=>'<div class="count '+(flash&&(i===0||i===2)?'changed':'')+'" style="color:'+colors[i]+';background:'+pale[i]+'"><b>'+labels[i]+'</b><strong>'+z+'개</strong></div>').join('');
+ $('reaction').textContent='H⁺ + OH⁻ → H₂O　·　'+n+'쌍 반응';
+ $('bal').innerHTML=bars(v.pos,v.pos,'H⁺ '+h+'개 + Na⁺ '+na+'개','OH⁻ '+oh+'개 + Cl⁻ '+cl+'개',v.h+v.o);
+ $('net').innerHTML=net(v.pos,v.pos);
+ $('info').textContent=done?(v.acid?(v.acid>0?'H⁺':'OH⁻')+'가 '+Math.abs(v.acid)+'개 남아 '+v.kind+'이에요. ':'H⁺와 OH⁻가 모두 반응해 중성이에요. ')+'양전하와 음전하의 합은 0이에요.':n?'이온 2개가 줄었어요. 양쪽에서 전하 한 칸씩이 사라졌나요?':'두 용액의 이온을 합쳐서 센 값이에요. 한 쌍씩 반응시키며 양쪽 전하를 비교하세요.';
+ if(done)logs.set(b+'-'+a,v);
+ $('rc').textContent=logs.size;
+ $('one').disabled=$('all').disabled=done||busy;
+ for(let el of document.querySelectorAll('.setup button,#reset'))el.disabled=busy;
+}
+function change(mode,amt){if(!busy){b=mode;a=amt;n=0;draw()}}
+$('condA').onclick=()=>change(0,a);$('condB').onclick=()=>change(1,a);$('reset').onclick=()=>change(b,a);
+for(let el of $('vols').children)el.onclick=()=>change(b,+el.dataset.vol);
+async function advance(all){
+ if(busy||calc(b,a,n).done)return;
+ busy=true;let end=all?calc(b,a).max:n+1;
+ while(n<end){n++;draw(true);if(n<end)await new Promise(r=>setTimeout(r,540))}
+ busy=false;draw(true)
+}
+$('one').onclick=()=>advance(false);$('all').onclick=()=>advance(true);
+function show(title,body){$('dt').textContent=title;$('dc').innerHTML=body;$('dlg').showModal();$('dlg').scrollTop=0}
+$('close').onclick=()=>$('dlg').close();
+$('qr').onclick=()=>show('중화 실험실 접속',$('share').innerHTML);
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('전체 화면','이 기기에서는 브라우저의 전체 화면 기능을 사용해 주세요.')}};
+if(!document.fullscreenEnabled)$('full').style.display='none';
+$('more').onclick=()=>show('이 모형에서 정한 조건','<p>두 수용액의 시작 온도는 20℃입니다. 매번 새 용액을 섞어 총 60 mL로 맞춥니다. 입자 한 개는 이온의 일정한 양을 나타냅니다.</p>'+table([['10 mL 기준','염산의 H⁺, Cl⁻','NaOH의 Na⁺, OH⁻'],['A 같은 농도','각 1개','각 1개'],['B 염산 2배','각 2개','각 1개']])+'<p>염산과 수산화 나트륨은 완전히 이온화하거나 해리한다고 봅니다. H⁺는 물속의 수소 이온을 간단히 나타낸 기호입니다. 물의 자동 이온화와 지시약에서 온 이온은 생략합니다.</p><p>반응 전·중간 상태는 입자 수 계산을 돕기 위한 단계입니다. 두 용액을 실제로 섞으면 매우 빠르게 반응합니다. 이미 있던 물과 생성된 물은 이온 수에 넣지 않습니다.</p><p>각 혼합 용액의 열용량이 같고 열손실과 희석열이 없다고 가정해 한 쌍당 1℃씩 오르게 했습니다. 이 수치는 가상 자료입니다.</p><p>BTB는 반응이 완료된 뒤에 넣습니다. 실제 BTB의 초록색은 중성 부근을 뜻합니다. 전하 한 칸은 기본 전하 e를 기준으로 한 모형 표시입니다.</p>');
+$('help').onclick=()=>show('오늘의 실험 순서','<p><b>1　자유 실험</b>　A에서 염산 20 mL를 고르고 ‘한 쌍 반응’을 두 번 누르세요. 매 단계에서 전체 이온 수, 양전하 합, 음전하 합과 알짜 전하를 기록하세요.</p><p><b>2　조건 바꾸기</b>　A의 30, 40 mL와 B의 20, 30 mL를 차례로 실험하세요. 나머지 부피는 NaOH 수용액으로 자동 설정됩니다. ‘끝까지 반응’으로 결과를 얻을 수 있어요.</p><p><b>3　관찰 기록</b>　완료된 실험은 화면을 새로 고칠 때까지 기록됩니다. ‘다시 섞기’를 누르면 같은 조건으로 처음부터 볼 수 있어요.</p><p><b>4　추리 미션과 전하 퍼즐</b>　미션의 첫 답은 활동지에 표시하고, 퍼즐은 짝과 근거를 설명하세요.</p>');
+$('record').onclick=()=>{
+ let rows=[['조건','염산 : 염기 (mL)','H⁺','Na⁺','OH⁻','Cl⁻','전체','전하 합 (+/−)','온도','액성']];
+ for(let t of logs.values())rows.push([t.b?'B':'A',t.a*10+' : '+t.o*10,...t.counts,t.num,'+'+t.pos+'e / −'+t.pos+'e',t.temp+'℃',t.kind]);
+ show('관찰 기록','<p>끝까지 반응시킨 조건만 표시합니다. 각 실험의 총부피는 60 mL입니다.</p><div class="charts">'+[0,1].map(k=>graph(k,steps.filter(j=>logs.has(k+'-'+j)),k===b?a:0)).join('')+'</div>'+(rows.length===1?'<p>아직 완료된 실험이 없습니다.</p>':table(rows))+'<p class="fine">이온 수의 단위는 개입니다. 같은 조건은 한 번만 기록하고 새로 고치면 기록이 사라집니다.</p>')
+};
+let clCount=2;
+function puzzle(checked){
+ let s=rect(0,0,520,198,'#F2F6FC',12)+token(4,213,51,37)+token(4,307,51,37);
+ for(let j=0;j<clCount;j++)s+=token(3,260+62*(j-(clCount-1)/2),145,26);
+ $('cards').innerHTML=svg(520,198,s,'칼슘 이온 2개, 염화 이온 '+clCount+'개');
+ $('cl').textContent='Cl⁻ '+clCount+'개';
+ $('dec').disabled=clCount<=1;$('inc').disabled=clCount>=8;
+ $('pbal').innerHTML=bars(4,clCount,'Ca²⁺　2개 × (+2e)','Cl⁻　'+clCount+'개 × (−1e)',8);
+ $('pnet').innerHTML=net(4,clCount);
+ $('phint').textContent=!checked?'카드 한 장에 전하 칸이 몇 개씩 필요한지 비교하세요.':clCount===4?'성공! 양이온 2개와 음이온 4개가 +4e와 −4e를 띠어 합이 0이에요.':'지금은 '+(clCount<4?'양':'음')+'전하의 크기가 더 커요. Cl⁻ 카드를 '+(clCount<4?'늘려':'줄여')+' 보세요.'
+}
+$('inc').onclick=()=>{clCount++;puzzle(false)};$('dec').onclick=()=>{clCount--;puzzle(false)};$('check').onclick=()=>puzzle(true);$('again').onclick=()=>{clCount=2;puzzle(false)};
+
+
+const missions=[
+{title:'반응한 한 쌍',art:()=>ions(calc(0,2)),caption:'염산 20 mL와 NaOH 수용액 40 mL를 섞기 직전이에요.',q:'H⁺와 OH⁻가 한 쌍 반응하면 전체 이온 수는 어떻게 될까요?',opts:['1개 줄어든다.','2개 줄어든다.','그대로다.'],ans:1,hint:'H₂O는 이온일까요? 반응에 참여한 두 이온을 모두 짚어 보세요.',why:'H⁺ 1개와 OH⁻ 1개가 물이 되어 이온은 2개 줄어요. 양전하와 음전하의 크기도 각각 1e씩 줄어요.'},
+{title:'전하 두 줄 읽기',art:()=>table([['이온','H⁺','Na⁺','OH⁻','Cl⁻'],['개수',0,4,2,2]]),caption:'A에서 염산 20 mL를 사용한 실험의 최종 결과예요.',q:'양전하 합과 음전하 합을 순서대로 고르면?',opts:['+2e, −2e','+4e, −2e','+4e, −4e'],ans:2,hint:'OH⁻ 외에 음전하를 띤 이온이 더 있어요.',why:'Na⁺ 4개는 +4e, OH⁻ 2개와 Cl⁻ 2개는 모두 −4e예요. 음이온의 종류가 달라도 전하를 모두 더해요.'},
+{title:'산성과 전기적 중성',art:()=>table([['이온','H⁺','Na⁺','OH⁻','Cl⁻'],['개수',3,3,0,6]]),caption:'B에서 두 용액을 30 mL씩 섞었어요. 반응 후 H⁺가 남았어요.',q:'산성 용액인데도 알짜 전하가 0인 까닭은 무엇일까요?',opts:['Cl⁻가 H⁺와 Na⁺의 양전하 합을 상쇄한다.','H⁺ 자체가 전기적으로 중성이다.','OH⁻가 H⁺만큼 남아 있다.'],ans:0,hint:'Na⁺도 양전하를 띠어요. 양이온과 음이온을 각각 모두 세어 보세요.',why:'H⁺와 Na⁺의 전하 합은 +6e이고 Cl⁻의 전하 합은 −6e예요. 산성이라는 말은 용액이 양전하를 띤다는 뜻이 아니에요.'},
+{title:'중화점 찾기',art:()=>table([['용액 10 mL','염산','NaOH 수용액'],['반응할 이온','H⁺ 2개','OH⁻ 1개']]),caption:'조건 B에서 두 용액의 부피 합은 60 mL예요.',q:'H⁺와 OH⁻가 모두 반응하려면 염산은 몇 mL가 필요할까요?',opts:['10 mL','30 mL','20 mL'],ans:2,hint:'염산 10 mL의 H⁺와 같은 수의 OH⁻를 얻으려면 NaOH 수용액 몇 mL가 필요할까요?',why:'염산 20 mL와 NaOH 수용액 40 mL에 각각 H⁺와 OH⁻가 4개씩 있어요. 네 쌍이 반응하므로 최고 온도는 24℃예요.'},
+{title:'같은 23℃의 비밀',art:()=>table([['조건','염산','NaOH 수용액','최고 온도'],['A','30 mL','30 mL','23℃'],['B','30 mL','30 mL','23℃']]),caption:'두 실험의 초기 온도는 20℃예요. 이 모형에서는 한 쌍이 반응할 때마다 1℃씩 올라요.',q:'두 실험에서 확실히 같은 것은 무엇일까요?',opts:['반응 후 용액의 액성','반응한 H⁺와 OH⁻의 쌍 수','반응 후 전체 이온 수'],ans:1,hint:'온도 상승 폭을 먼저 비교하세요. 처음에 두 용액에 들어 있던 H⁺도 같았을까요?',why:'두 조건 모두 3쌍이 반응했어요. A는 중성이고 이온이 6개, B는 H⁺가 3개 남아 산성이고 이온이 12개예요.'}];
+let which=0,solved=new Set(),first=[],wrong=-1;
+function quiz(){
+ $('score').textContent=solved.size+'/5';
+ if(which===5){
+ $('quiz').innerHTML='<article class="finish center"><h1>다섯 미션을 해결했어요!</h1><p>처음에 고른 답으로 '+first.filter((v,i)=>v===missions[i].ans).length+'개를 맞혔어요. 이번에는 전하 퍼즐에서 전하 한 칸의 뜻을 확인해 보세요.</p><button class="solid" id="toP">전하 퍼즐 열기</button> <button id="retry">다시 풀기</button></article>';
+ $('retry').onclick=()=>{first=[];solved.clear();which=0;wrong=-1;quiz()};$('toP').onclick=()=>tab('puzzle');return
+ }
+ const m=missions[which],ok=solved.has(which),letters=['①','②','③'];
+ $('quiz').innerHTML='<div class="heading"><h1>미션 '+(which+1)+'　'+m.title+'</h1><div class="dots">'+steps.map(j=>'<button data-q="'+(j-1)+'" class="'+(which===j-1?'active':solved.has(j-1)?'past':'')+'">'+j+'</button>').join('')+'</div></div><article class="qGrid"><div class="visual">'+m.art()+'<p>'+m.caption+'</p></div><div><small>고르기 전에 첫 답을 활동지에 표시하세요.</small><h2>'+m.q+'</h2>'+m.opts.map((opt,i)=>'<button data-opt="'+i+'" class="answer '+(ok&&i===m.ans?'active':'')+'" '+(ok?'disabled':'')+'>'+letters[i]+'　'+opt+'</button>').join('')+(ok?'<div class="feedback yes" role="status">정답이에요. '+m.why+'</div><div class="qfoot"><button class="solid" id="next">'+(solved.size===5?'결과 보기':'다음 미션')+'</button></div>':wrong>=0?'<div class="feedback no" role="status">'+letters[wrong]+'을 골랐네요. '+m.hint+'</div>':'')+'</div></article>';
+ for(let el of document.querySelectorAll('[data-opt]'))el.onclick=()=>{let i=+el.dataset.opt;first[which]??=i;if(i===m.ans)solved.add(which);else wrong=i;quiz()};
+ for(let el of document.querySelectorAll('[data-q]'))el.onclick=()=>{which=+el.dataset.q;wrong=-1;quiz()};
+ if(ok)$('next').onclick=()=>{wrong=-1;if(solved.size===5)which=5;else do{which=(which+1)%5}while(solved.has(which));quiz();window.scrollTo(0,0)}
+}
+function tab(k){
+ for(let id of ['lab','quiz','puzzle']){active($(id+'Tab'),id===k);$(id).hidden=id!==k}
+ if(k==='quiz')quiz();window.scrollTo(0,0)
+}
+for(let id of ['lab','quiz','puzzle'])$(id+'Tab').onclick=()=>tab(id);
+tab('lab');draw();puzzle(false);
+</script></body></html>
