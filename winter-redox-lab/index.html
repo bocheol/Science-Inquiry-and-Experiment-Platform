@@ -1,0 +1,260 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#066e65"><meta name="description" content="금속판과 수용액을 바꿔 가며 전자 이동과 이온 수 변화를 탐구하는 통합과학 2 실험실"><link rel="icon" href="data:,"><title>산화·환원 실험실 | 화요일 통합과학 2</title><style>*{box-sizing:border-box}html{--ink:#122e47;--accent:#066e65;--sub:#52687a;--edge:#d5e1e9;--light:#e5f5f1;--cool:#185d91;font:16px/1.48 Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#f1f6f9;-webkit-text-size-adjust:100%;word-break:keep-all}body{margin:0}button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-weight:650}button{cursor:pointer;min-height:46px;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:8px 15px}button:hover{border-color:var(--accent);background:#f0f9f8}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.75;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #dc7b06;outline-offset:3px}button.primary{background:var(--accent);color:white;border-color:transparent;font-weight:750}button.primary:hover{background:#075b53}button svg,header svg{width:23px;height:23px;vertical-align:middle;flex:none}button span,button b,button svg{pointer-events:none}a{color:var(--accent);text-underline-offset:3px}.row,.middle,nav,.split,.logo,.rowBtn,.end{display:flex;align-items:center;gap:10px}.split{justify-content:space-between}.middle{justify-content:center}.end{justify-content:flex-end}.wrap{max-width:1250px;margin:auto;padding:0 26px}header{background:white;border-bottom:1px solid var(--edge)}header .wrap{min-height:74px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}.logo{font-size:21px;font-weight:830;letter-spacing:-.6px}.logo svg{width:39px;height:39px}.end button{padding:0;width:45px;min-height:44px}.end button svg{position:relative;top:-1px}.end .close{font-size:26px}nav{gap:5px;background:#edf3f6;padding:4px;border-radius:14px}nav button{min-height:41px;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--sub);padding:7px 18px;border-radius:11px}nav button[aria-current=page]{background:white;box-shadow:0 1px 5px #183b541a;color:var(--accent)}.counter{border-radius:7px;color:var(--accent);background:#d9efe9;font-size:14px;padding:2px 7px}h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,2.3vw,29px);font-weight:800;letter-spacing:-.8px;line-height:1.35}h2{font-size:18px;font-weight:780}h3{font-size:17px}.intro{margin:22px 0 15px;gap:16px}.intro p{font-size:15px;color:var(--sub);margin-top:4px}.selection{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0}.choice{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:7px;align-items:center}.choice strong{font-size:16px;margin-right:4px}.choice button{position:relative;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;line-height:1.25;min-height:50px}.choice button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:#065e55;background:#e0f4ed}.choice em{font-size:.92em;font-style:normal}.chip{display:inline-block;width:15px;height:15px;border-radius:50%;box-shadow:inset -1px -2px 3px #061a3a35,inset 1px 2px 3px #ffffffb0;border:1px solid #1829483f}.choice:first-child .chip{border-radius:3px}.card{background:white;border:1px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:0 2px 3px #16344605}.stage{display:grid;grid-template-columns:35fr 65fr;gap:14px}.scene h2{padding:14px 18px 4px}.scene h2 small{font-weight:500;color:var(--sub);font-size:14px}.scene svg.art{display:block;width:100%;height:100%;font-family:Pretendard,'Arial','Malgun Gothic',sans-serif}.scene{display:flex;flex-direction:column;min-width:0}.world{height:clamp(229px,24vw,305px);display:flex;align-items:center;justify-content:center}.scene .info{padding:12px 14px;color:#254b5f;border-top:1px solid #e6ecef;text-align:center;min-height:51px;font-weight:600;font-size:16px;line-height:1.45}.scene .info small{color:#546d80}.scene .speck{display:inline-block;height:10px;width:10px;border-radius:100%;margin-right:6px;background:var(--accent)}.read{display:flex;gap:12px;align-items:stretch;margin-top:12px}.counts{display:grid;grid-template-columns:repeat(4,minmax(64px,1fr));flex:1;min-height:89px;align-items:center;padding:10px 0}.num{text-align:center;font-variant-numeric:tabular-nums;border-right:1px solid var(--edge)}.num:last-child{border:none}.num small{color:var(--sub);font-size:14px;font-weight:630;display:block}.num b{display:block;font-size:23px;color:#143954;font-weight:780;line-height:1.28;margin-top:3px}.num b.changed{color:var(--accent)}.run{display:flex;align-items:stretch;gap:8px;min-width:304px}.run button{font-size:19px;display:flex;justify-content:center;gap:7px;align-items:center;padding:12px}.run button:first-child{flex:1}.run button:nth-child(2){font-size:16px;color:#415b70}#stepWord{font-size:14px;color:var(--accent);background:var(--light);padding:5px 10px;border-radius:8px;white-space:nowrap;font-weight:700}.result{margin-top:12px;display:flex;align-items:center;gap:13px;border:1px solid #c5e0dd;background:#e8f5f1;color:#125b58;border-radius:14px;padding:13px 17px;min-height:67px}.result p{flex:1;font-weight:620;line-height:1.55}.result button{background:#fff;border-color:#bfddd9;white-space:nowrap}.result svg{flex:none;width:28px;height:28px}.fine{font-size:14px;color:var(--sub);padding:12px 3px 22px;line-height:1.7}.grid2{display:grid;gap:17px;grid-template-columns:1fr 1fr;align-items:start}.miHead{display:flex;align-items:center;justify-content:space-between;margin:25px 0 16px;gap:12px}.dots{display:flex;gap:7px}.dots button{width:45px;min-height:44px;padding:4px;color:var(--sub)}.dots .ok{background:var(--light);color:#086a62}.dots [aria-current=step]{background:var(--ink);border-color:var(--ink);color:white}.question,.evidence{padding:23px}.evidence h2{color:var(--accent)}.evidence p{margin:15px 0;line-height:1.68;color:#294c64}.evidence svg.art{display:block;width:100%;max-height:277px}.evidence table{border-spacing:0;width:100%;border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin:22px 0}.evidence td,.evidence th{text-align:center;padding:14px 6px;border-bottom:1px solid var(--edge)}.evidence tr:last-child td{border-bottom:none}.evidence th{background:#eaf2f7;font-size:15px}.question h2{font-size:21px;margin:2px 0 22px}.answers{display:grid;gap:10px}.answers button{display:flex;align-items:center;gap:13px;text-align:left;min-height:58px;font-size:17px;font-weight:600;padding:12px 15px}.answers b{background:#ecf3f7;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-size:15px;flex:none}.answers .right{background:#e2f5ee;border:2px solid #087765;color:#03594f;opacity:1}.answers .wrong{background:#fff2df;border-color:#dc963e;color:#773c00}.feedback{margin:17px 0;padding:14px 16px;font-size:16px;line-height:1.57;border-radius:12px;background:#f0f5f8;color:var(--sub)}.feedback b{display:block;margin:0 0 3px}.feedback.yes{background:var(--light);color:#045b51}.feedback.no{background:#fff3df;color:#744004}.links{display:flex;flex-wrap:wrap;gap:9px}.done{padding:26px;margin:28px auto;max-width:800px}.done h1{margin-bottom:8px}.done article{padding:13px 0;border-top:1px solid var(--edge);margin-top:10px}.done b{display:block;color:var(--accent)}dialog{color:var(--ink);width:min(550px,95vw);max-height:90dvh;border:none;border-radius:20px;padding:24px;box-shadow:0 16px 100px #11283945}dialog::backdrop{background:#0a25389c}.detail{font-size:16px;line-height:1.75}.detail h3{color:var(--accent);margin-top:17px;margin-bottom:4px}.detail .equation{font-size:19px;line-height:1.75;padding:10px 13px;background:#eff6f9;border-radius:10px;margin:12px 0}.detail img{display:block;margin:auto;max-width:100%;height:auto}.detail .url{overflow-wrap:anywhere;display:block;text-align:center;margin:0 0 12px}.close{font-size:23px;min-height:41px;padding:3px 13px}.detail a{display:inline-block;margin:6px 10px 0 0}.muted{color:var(--sub)}[hidden]{display:none!important}@media(max-width:1024px){.wrap{padding:0 17px}.intro{margin-top:15px}.choice button{font-size:15px;gap:4px}.choice .chip{display:none}.choice strong{font-size:15px}.selection{gap:13px}.stage{gap:10px}.logo{font-size:18px;gap:5px}.end{gap:6px}.end button{width:40px}.scene .info{font-size:14px}.scene h2 small{font-size:12px}.scene h2{padding:11px 13px 2px}.run{min-width:265px}.run button{font-size:17px}.num small{font-size:13px}header .wrap{grid-template-columns:1fr auto auto}nav button{padding:7px 12px}.question,.evidence{padding:16px}}@media(max-width:870px){.selection{grid-template-columns:1fr;gap:8px}.choice{grid-template-columns:62px repeat(3,1fr)}.choice .chip{display:inline-block}.choice button{min-height:45px}.num b{font-size:20px}.read{gap:9px}.run{min-width:213px;gap:6px}.run button{padding:9px}.run button svg{display:none}.run button:nth-child(2){font-size:14px}.counts{min-height:74px}.miHead{flex-wrap:wrap}.intro p{font-size:14px}.logo svg{width:33px;height:33px}.evidence th,.evidence td{font-size:14px}.question h2{font-size:18px}.scene h2 small{display:none}}@media(max-width:695px){header .wrap{grid-template-columns:1fr auto;grid-template-rows:auto auto;padding-top:9px;padding-bottom:9px;gap:8px}.end{grid-row:1;grid-column:2}nav{width:100%;grid-column:1/-1}nav button{width:50%;justify-content:center;font-size:15px}nav svg{display:none}.wrap{padding:0 12px}.logo{font-size:18px}.intro{margin:15px 0 11px}.intro h1{font-size:20px}.intro p{display:none}.choice .chip{display:none}.choice button{font-size:15px;min-height:46px}.choice{grid-template-columns:43px repeat(3,1fr);gap:5px}.choice strong{font-size:14px}.choice em{font-size:14px}.stage{grid-template-columns:1fr}.scene h2 small{display:inline}.world{height:auto}.world#macro{height:215px}.world#micro{min-height:175px}.scene .info{font-size:15px;min-height:40px;padding:9px}.read{display:block}.counts{padding:9px 0}.num small{font-size:12px}.num b{font-size:20px}.run{display:grid;grid-template-columns:1.45fr 1fr;margin-top:9px;min-width:0}.run button{min-height:52px}.result{padding:12px;gap:8px;flex-wrap:wrap}.result p{min-width:78%;font-size:15px}.result svg{display:none}.result button{min-height:43px;width:100%}.grid2{grid-template-columns:1fr}.miHead{margin:16px 0 12px}.dots button{min-height:40px}.evidence p{margin:9px 0}.question h2{margin:0 0 12px}.answers button{font-size:16px;padding:10px;min-height:49px}.fine{font-size:13px}.question,.evidence,.done{padding:15px}.evidence table{margin:12px 0}.evidence th,.evidence td{padding:10px 4px}.evidence svg.art{max-height:200px}.links button{flex-grow:1}.feedback{font-size:15px}dialog{padding:18px}}@media(max-width:390px){.choice button{font-size:14px}.choice button em{font-size:13px}.num small{font-size:11.5px}.intro h1{font-size:18px}}@media (prefers-reduced-motion: reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="logo"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="0" y="0" rx="12" width="42" height="42" fill="#112e47"/><path d="M16 9h10m-8 1v9L10 31q-1 2 2 2h18q3 0 2-2l-8-12v-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M18 23c4-2 5 2 7 0l5 8H13Z" fill="#4de1cc"/><circle cx="31" cy="14" r="3" fill="#ffb55f"/></svg>산화·환원 실험실</div>
+<nav aria-label="활동"><button id="tabLab" aria-current="page">자유 실험</button><button id="tabQuiz">추리 미션 <span class="counter" id="score">0/5</span></button></nav>
+<div class="end"><button id="guide" title="활동 안내" aria-label="활동 안내"></button><button id="qr" title="수업용 QR과 오프라인 파일" aria-label="수업용 QR과 오프라인 파일"></button><button id="screen" title="전체 화면" aria-label="전체 화면"></button></div></div></header>
+<main class="wrap">
+<section id="lab">
+<div class="intro split"><div><h1>어떤 금속이 전자를 잃을까?</h1><p>금속판과 수용액을 고르고 반응 전후를 비교해 보세요.</p></div><span id="stepWord">반응 전</span></div>
+<div class="selection"><div class="choice" id="plates" role="group" aria-label="금속판"><strong>금속판</strong></div><div class="choice" id="liquids" role="group" aria-label="수용액"><strong>수용액</strong></div></div>
+<div class="stage">
+<article class="card scene"><h2 class="split">실험대 <small>금속판과 용액의 색</small></h2><div id="macro" class="world"></div><div id="label1" class="info"></div></article>
+<article class="card scene"><h2 class="split">입자 모형 <small>금속 표면을 확대해 본 모습</small></h2><div id="micro" class="world"></div><div id="label2" class="info"></div></article></div>
+<div class="read"><div class="counts card" id="counts"></div><div class="run"><button id="go" class="primary">한 번 반응</button><button id="reset">처음으로</button></div></div>
+<div class="result"><span id="idea" class="middle"></span><p id="prompt" role="status" aria-live="polite"></p><button id="reason">원리 확인</button></div>
+<p class="fine">모든 수용액은 질산염 수용액이에요. 전체 이온 수에는 질산 이온 4개가 포함돼요.<br>입자 크기와 개수는 설명을 위한 모형이에요. 한 번의 반응은 전자 2개를 주고받는 양을 뜻해요.</p>
+</section>
+<section id="quiz" hidden></section>
+</main>
+<dialog id="dialog"><div class="split"><h2 id="dlgTitle"></h2><button aria-label="닫기" class="close" id="close">×</button></div><div id="detail" class="detail"></div></dialog>
+<template id="share"><img src="data:image/png;base64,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" alt="산화·환원 실험실 수업용 QR" width="310" height="310"><a class="url" href="https://redox-lab-kr-2027.onrender.com/">https://redox-lab-kr-2027.onrender.com/</a><div class="middle"><a href="https://redox-lab-kr-2027.onrender.com/redox-qr.png" download>QR 그림</a><a href="https://redox-lab-kr-2027.onrender.com/redox-lab.zip" download>오프라인 실험실</a></div></template>
+<script>'use strict';
+const $=x=>document.getElementById(x);
+const metal=[
+ {s:'Zn',name:'아연',k:'아연이',ion:'Zn²⁺',q:2,hi:'#d0f2fa',fill:'#5689a6',deep:'#244e70',tex:['#697e91','#d8e2e6','#889eae','#aec2cd','#597283']},
+ {s:'Cu',name:'구리',k:'구리가',ion:'Cu²⁺',q:2,hi:'#ffe7ba',fill:'#ec844a',deep:'#963609',tex:['#913c1d','#ffd3a2','#d67745','#ed9f6d','#993c1d']},
+ {s:'Ag',name:'은',k:'은이',ion:'Ag⁺',q:1,hi:'#fbfaff',fill:'#c6c9dc',deep:'#484967',tex:['#8a879e','#fcfdff','#c0c2d7','#e3e4f4','#8b839e']},
+ {s:'NO₃⁻',ion:'NO₃⁻',q:-1,hi:'#f4fffb',fill:'#c0ebdf',deep:'#126253'}
+];
+const lerp=(a,b,f)=>a+(b-a)*f;
+const bound=x=>Math.max(0,Math.min(1,x));
+function smooth(x){x=bound(x);return x*x*(3-2*x)}
+const svg=(id,w,h,body,label)=>'<svg class="art" role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+function label(x,y,txt,fs=20,col='#123951',weight=730,align='middle'){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+fs+'" font-weight="'+weight+'" fill="'+col+'" dominant-baseline="central">'+txt+'</text>'
+}
+const circle=(x,y,r,c,edge="none",width=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+width+'"/>';
+function line(x1,y1,x2,y2,stroke='#4b697d',width=2,dash=''){
+ return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+stroke+'" fill="none" stroke-width="'+width+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+}
+function linear(id,colors,vert=false){
+ return '<linearGradient id="'+id+'" '+(vert?'x1="0%" y1="0%" x2="0%" y2="100%"':'')+'>'+colors.map((v,j)=>'<stop offset="'+j/(colors.length-1)*100+'%" stop-color="'+v+'"/>').join('')+'</linearGradient>'
+}
+function inventory(a,b,t){
+ let ions=[0,0,0,4];ions[b]=4/metal[b].q;
+ if(a<b){ions[b]-=t*2/metal[b].q;ions[a]+=t}
+ return {ions,num:ions.reduce((x,y)=>x+y,0),e:2*t,solid:t*2/metal[b].q};
+}
+function macro(key,a,b,t,f=0){
+ const A=metal[a],B=metal[b],n=t+f,deposit=a<b?n:0;
+ const paint=x=>'url(#'+key+x+')';
+ const blue=b===1?1-deposit/2:a===1?deposit/2:0;
+ const hue=(top,bot)=>top.map((v,k)=>Math.round(lerp(v,bot[k],blue)));
+ const fluid=(u,v)=>'rgb('+hue(u,v).join(',')+')';
+ const base=fluid([215,235,241],[32,154,215]),top=fluid([244,252,252],[154,226,249]),bottom=fluid([191,216,226],[10,115,193]);
+ let art='<defs>'+linear(key+'air',['#fafeff','#e5f1f5'],true)+linear(key+'m',A.tex)+linear(key+'sed',B.tex)+linear(key+'water',[top,base,bottom],true)+linear(key+'brace',['#668499','#f7feff','#9dbece','#476b84'])+'<radialGradient id="'+key+'shade"><stop stop-color="#375469" stop-opacity=".30"/><stop offset="1" stop-color="#375469" stop-opacity="0"/></radialGradient><clipPath id="'+key+'c"><rect x="156" y="123" width="72" height="110" rx="3"/></clipPath></defs>';
+ art+='<rect width="400" height="320" rx="0" fill="'+paint('air')+'"/><path d="M0 250L400 230V320H0Z" fill="#dbeaf0"/><ellipse cx="201" cy="275" rx="183" ry="31" fill="'+paint('shade')+'"/>';
+ art+='<path d="M80 69L317 69 313 254Q311 280 198 282Q85 280 83 254L81 84 61 71 87 64Z" fill="#eafaff" fill-opacity=".48" stroke="#81a3b3" stroke-width="2.5"/><ellipse cx="198" cy="68" rx="119" ry="18" fill="#d4e6ec" fill-opacity=".26" stroke="#8cabb9" stroke-width="3"/>';
+ art+='<path d="M85 121Q201 97 313 121L310 250C309 278 91 278 87 250Z" fill="'+paint('water')+'"/><ellipse cx="199" cy="121" rx="114" ry="17" fill="'+top+'" stroke="'+base+'" stroke-width="2"/>';
+ art+='<path d="M158 18L168 11H237V224L228 233H158Z" fill="'+A.tex[0]+'"/><rect x="156" y="18" width="72" height="215" rx="3" fill="'+paint('m')+'"/><path d="M157 18L167 11H237L228 18Z" fill="'+A.tex[1]+'"/><path d="M158 21V227" stroke="white" stroke-width="2" opacity=".6"/>';
+ for(let k=0;k<19;k++)art+=line(161+(k*31)%65,41+(k*19)%110,161+(k*31)%65,55+(k*19)%110,'#ffffff42',.75);
+ art+=label(192,46,A.s,23,'#1c2a39',820);
+ if(deposit>0){
+   const fraction=deposit/2;
+   art+='<g clip-path="url(#'+key+'c)"><path d="M153 240V'+(235-106*fraction)+'l12 -5 9 6 12 -6 13 8 8 -7 7 4 13 -6 6 6V240Z" fill="'+paint('sed')+'"/>';
+   for(let k=0;k<160*fraction;k++){
+    let x=154+(k*41)%76,y=232-((k*27.41)%105)*fraction,rad=1.1+(k%4);
+    art+=circle(x,y,rad,B.tex[(k*3)%5],B.tex[0],.5);
+   }
+   art+='</g>';
+   if(b===2){
+    for(let k=0;k<Math.ceil(fraction*12);k++){
+     let q=k%2?1:-1,x=q<0?156:228,y=228-8*k,d=(14+(k*5)%13)*Math.min(1,deposit*3);
+     art+=line(x,y,x+q*d,y-14,B.tex[0],3)+line(x,y,x+q*d,y-13,'#fafbff',1.6);
+     for(let j=1;j<=3;j++){let xx=x+q*d*j/4,yy=y-3.5*j;art+=line(xx,yy,xx+q*4,yy-9,'#85869f',2)+line(xx,yy,xx+q*9,yy,'#eef3ff',2)}
+    }
+   }
+ }
+ art+='<path d="M85 121C121 143 278 143 313 121L310 250C309 278 91 278 87 250Z" fill="'+base+'" opacity=".19"/><path d="M85 121C121 143 278 143 313 121" fill="none" stroke="#fff" stroke-width="3" opacity=".86"/><path d="M76 71Q187 103 319 70" stroke="#688e9f" stroke-width="3" fill="none"/><path d="M76 67Q187 99 319 66" stroke="white" stroke-width="3" fill="none"/><path d="M93 89L98 242Q98 255 124 258M299 86L296 246" stroke="white" stroke-width="7" fill="none" opacity=".64" stroke-linecap="round"/>';
+ for(let k=0;k<8;k++)art+=line(106,111+18*k,116+(k%2)*11,111+18*k,'#466e85',1.8);
+ if(deposit>.25){art+=line(221,211,283,211,'#173b52',1.6)+circle(221,211,3,'white','#173b52',1.4)+'<rect x="268" y="193" width="112" height="35" fill="#fff" stroke="#abc5d1" rx="10"/>'+label(324,211,B.name+' 석출',18,'#123e54',760)}
+ art+=label(200,298,(blue>.02?'푸른색':'무색')+' 수용액',18,'#32556c',710);
+ return svg(key,400,320,art,A.name+'판과 '+B.name+' 이온 수용액의 실험 모형');
+}
+function micro(key,a,b,t,f=0){
+ const A=metal[a], B=metal[b],N=2/B.q;
+ const wet=inventory(a,b,t).ions[1]>0;
+ const shade=id=>'url(#'+key+id+')';
+ let r='<defs>';
+ metal.forEach((q,i)=>{r+='<radialGradient id="'+key+i+'" cx=".32" cy=".25" r=".82"><stop stop-color="'+q.hi+'"/><stop offset=".64" stop-color="'+q.fill+'"/><stop offset="1" stop-color="'+q.deep+'"/></radialGradient>'});
+ r+='</defs><rect width="720" height="320" fill="#f6fafc"/><rect x="176" y="0" width="544" height="320" fill="'+(wet?'#e3f4fd':'#eef9f7')+'"/><rect width="176" height="320" fill="#edf1f5"/>';
+ r+=line(176,37,176,311,'#7f98aa',1.6,'5 5')+label(88,21,A.name+'판',19,'#2e5168')+label(413,21,'수용액',19,'#2e5168')+label(621,21,'질산 이온',18,'#2b7366');
+ function atom(m,x,y,ion=false,size=25,msg='',opacity=1){
+  let M=metal[m],color=ion?M.deep:'#152b40';
+  let s='<g opacity="'+opacity+'">';
+  if(ion){
+    s+=circle(x,y,size,'#fff',color,2.6)+circle(x,y,size-3,M.hi,'none',0);
+  }else{
+    s+=circle(x,y+2,size,'#23345326')+circle(x,y,size,shade(m),M.deep,1.5)+circle(x-7,y-10,5.3,'#ffffff4f');
+  }
+  s+=label(x,y+.5,msg||(ion?M.ion:M.s),m===3?18:ion?20:size<23?16:19,color,760);
+  return s+'</g>';
+ }
+ const loss=f>.58 && a<b,react=f>0 && a<b;
+ for(let col=0;col<3;col++)for(let row=0;row<5;row++){
+    let k=row===1?0:row===3?1:-1;
+    if(col===2&&k>=0&&(k<t||k===t&&loss))continue;
+    r+=atom(a,31+col*57,66+row*54,false,24);
+ }
+ for(let j=0;j<4;j++) r+=atom(3,j%2?669:575,j<2?101:238,true,34);
+ for(let k=0;k<2;k++){
+  const yy=119+k*112,slotY=120+108*k;
+  const traded=k<t;
+  const now=react&&k===t,swap=now&&loss;
+  for(let j=0;j<N;j++){
+   let y=N===1?yy:yy+(j===0?-31:31),x=N===1?389:j===0?329:447;
+   if(traded||swap){
+    const p=traded?1:smooth((f-.58)/.40);
+    const endX=N===1?144:197;
+    const endY=N===1?slotY:slotY+(j===0?-26:26);
+    r+=atom(b,lerp(217,endX,p),lerp(y,endY,p),false,N===1?24:22);
+   }else{
+    const p=now?smooth(f/.31):0;
+    r+=atom(b,lerp(x,217,p),y,true,29);
+   }
+  }
+  if(traded||swap){
+    const p=traded?1:smooth((f-.58)/.40);
+    const xx=N===1?lerp(199,392,p):lerp(150,392,p);
+    const yy2=N===1?lerp(slotY-45,yy,p):lerp(slotY,yy,p);
+    r+=atom(a,xx,yy2,true,28,'',bound(3.6*p));
+  }
+  if(now&&f>.31&&f<=.58){
+   const p=smooth((f-.31)/.265);
+   for(let j=0;j<2;j++){
+    let y=N===1?slotY+(j?10:-10):yy+(j?31:-31);
+    let x=lerp(155,194,p),cy=lerp(slotY+(j?11:-11),y,p);
+    r+=line(163,slotY+(j?10:-10),193,y,'#823c08',2.8);
+    r+=circle(x,cy,10,'#ffd467','#79380a',1.5)+label(x,cy-1,'−',17,'#3f2920',900);
+   }
+   r+='<rect x="290" y="'+(yy-23)+'" width="196" height="46" rx="11" fill="#143953"/>'+label(388,yy,'전자 2개 전달',21,'#ffdc87');
+  }
+ }
+ return svg(key,720,320,r,'왼쪽은 '+A.name+'판, 오른쪽은 용액의 이온. 테두리 원은 이온, 입체 구는 금속 원자.');
+}
+
+
+const icons={guide:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.4 2.7c-1 .55-1.4.9-1.4 2M12 17v.1"/>',qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m4 0h.01"/>',screen:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',reset:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',go:'<path d="M6 4L19 12 6 20Z" fill="currentColor"/>',idea:'<path d="M8 16c0-3-3-3.5-3-8a7 7 0 1 1 14 0c0 4.5-3 5-3 8zM9 20h6m-4 3h2M10 8l2 3 2-3"/>'};
+function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'}
+for(let k of ['qr','guide','screen'])$(k).innerHTML=ic(k);
+$('idea').innerHTML=ic('idea');$('reset').innerHTML=ic('reset')+'처음으로';
+let a=0,b=1,t=0,attempt=false,frame=0,playing=false,mode='lab';
+const colors=['#6693ac','#d77843','#b7bed1'];
+for(let k of ['plates','liquids']){
+ let isP=k==='plates';
+ metal.slice(0,3).forEach((M,i)=>{
+  let el=document.createElement('button');el.dataset.i=i;
+  el.innerHTML='<span class="chip" style="background:'+colors[i]+'"></span><span>'+M.name+(isP?'':' 이온')+' <em>'+(isP?M.s:M.ion)+'</em></span>';
+  el.addEventListener('click',()=>{if((isP?a:b)===i)return;if(isP)a=i;else b=i;reset()});$(k).append(el)
+ })
+}
+function draw(f=0){
+ $('macro').innerHTML=macro('wt',a,b,t,f);$('micro').innerHTML=micro('pt',a,b,t,f);
+}
+function atomCount(ions){return ions.map((c,i)=>c?metal[i].ion+' '+c+'개':'').filter(Boolean).join('　')}
+function reset(){
+ cancelAnimationFrame(frame);t=0;playing=false;attempt=false;update()
+}
+function update(){
+ let A=metal[a],B=metal[b],after=inventory(a,b,t),before=inventory(a,b,0);
+ for(let k of ['plates','liquids'])$(k).querySelectorAll('button').forEach((el,i)=>{el.setAttribute('aria-pressed',i===(k==='plates'?a:b))});
+ $('stepWord').textContent=playing?'관찰 중':!attempt?'반응 전':a>=b?'변화 없음':t+'회 반응 후';
+ $('go').disabled=playing||(attempt&&a>=b)||t>=2;
+ $('go').innerHTML=ic('go')+(playing?'관찰 중':t>=2?'반응 완료':attempt&&a>=b?'변화 없음':'한 번 반응');
+ $('reason').disabled=playing;
+ $('label1').textContent=A.name+'판'+(t?'에 '+B.name+' 석출':'  /  질산 '+B.name+(b===1?'(Ⅱ)':'')+' 수용액');
+ $('label2').textContent=atomCount(after.ions);
+ const nums=[['양이온 수',after.num-4,before.num-4],['질산 이온 수',4,4],['전체 이온 수',after.num,before.num],['주고받은 전자 수',after.e,0]];
+ $('counts').innerHTML=nums.map(([k,v,w])=>'<div class="num"><small>'+k+'</small><b class="'+(v!==w?'changed':'')+'">'+v+'개</b></div>').join('');
+ let prompt='판 표면에 다른 금속이 생길까요? 한 번 반응을 눌러 확인해 보세요.';
+ if(attempt&&a>=b)prompt=a===b?'같은 종류의 금속과 금속 이온이에요. 관찰할 만한 순변화가 없어요.':A.name+'판의 표면과 용액에 뚜렷한 변화가 없어요. 금속판과 이온의 종류를 맞바꿔 보세요.';
+ if(t>0){
+  prompt='처음보다 '+A.ion+' 수는 '+t+'개 늘고 '+B.ion+' 수는 '+after.solid+'개 줄었어요. ';
+  prompt+=t===1?'한 번 더 반응시키면 어떻게 될까요?':'처음에 있던 '+B.ion+' 입자가 모두 반응했어요.';
+ }
+ if(playing){prompt='금속 표면을 관찰하세요. 테두리가 있는 원은 이온이고, 입체 구는 금속 원자예요.';$('label2').textContent='금속 표면에서 일어나는 변화를 관찰하세요.'}
+ $('prompt').textContent=prompt;draw()
+}
+function go(){
+ if(playing||t>=2||attempt&&a>=b)return;
+ if(a>=b){attempt=true;update();return}
+ playing=true;update();let start=performance.now(),phase=-1;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function tick(now){
+  if(!playing)return;
+  const f=Math.min(1,(now-start)/(reduce?120:3450));
+  if(f===1){t++;attempt=true;playing=false;update();return}
+  let p=f<.31?0:f<.58?1:2;
+  if(p!==phase){
+   phase=p;
+   $('label2').textContent=[metal[b].ion+' 입자가 금속 표면에 접근해요.',metal[a].s+' 원자가 전자 2개를 내놓아요.',metal[b].name+' 원자가 생기고 '+metal[a].ion+'이 용액으로 나와요.'][p]
+  }
+  if(!reduce)draw(f);frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+$('go').onclick=go;$('reset').onclick=reset;
+function dialog(title,body){$('dlgTitle').textContent=title;$('detail').innerHTML=body;if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0}
+$('close').onclick=()=>$('dialog').close();
+$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+$('guide').onclick=()=>dialog('20분 탐구 안내','<h3>예상 2분</h3><p>금속판과 용액을 고르세요. 수용액은 표시된 금속 이온과 질산 이온을 포함해요. 금속판의 표면에 무엇이 생길지 예상하세요.</p><h3>관찰 10분</h3><p>활동지의 다섯 조합을 순서대로 시험하세요. 한 번 반응을 누른 뒤, 금속판과 용액의 색, 전체 이온 수를 기록하세요. 구리판과 은 이온은 한 번 더 눌러 보세요. 조합을 바꾸면 반응 전으로 되돌아가요.</p><h3>추리 6분과 짝 설명 2분</h3><p>추리 미션을 눌러 첫 답을 종이에 표시하고 화면에서 확인하세요. 5번의 근거를 짝에게 말해 보세요. 새로고침하면 기록이 지워져요.</p><h3>모형 읽기</h3><p>입체 구는 금속 원자, 테두리 원은 이온이에요. 금속판은 충분히 커요. 전자는 금속을 통해 이동하고 표면에서 이온에 전달돼요. 용액에는 다른 반응이 없다고 가정해요. 전자 2개를 주고받는 순변화를 한 번으로 정했어요. 실제 입자의 경로, 크기, 시간이나 농도를 그대로 나타내지 않아요.</p><p>푸른색은 구리 이온의 존재를 나타내요. 이온 수는 그림 속 질산 이온까지 포함해요. 전자 수는 처음부터 주고받은 개수예요.</p>');
+$('qr').onclick=()=>dialog('수업용 QR 코드',$('share').innerHTML);
+if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)$('screen').hidden=true;
+$('screen').onclick=async()=>{try{let d=document,H=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)await(d.exitFullscreen||d.webkitExitFullscreen).call(d);else await(H.requestFullscreen||H.webkitRequestFullscreen).call(H)}catch{dialog('전체 화면','이 기기에서는 브라우저의 전체 화면 기능을 사용하세요.')}};
+$('reason').onclick=()=>{
+ let A=metal[a],B=metal[b],n=B.q===1?'2':'',r=B.q===1?1:0;
+ const order='<h3>전자를 잃기 쉬운 순서</h3>이 세 금속을 같은 조건에서 비교하면 아연, 구리, 은 순이에요.';
+ if(a>=b){dialog('왜 변화가 없을까요?',order+'<p>'+(a===b?'같은 금속의 원자와 이온 사이에서는 겉으로 드러나는 순변화가 없어요.':A.name+'보다 '+B.k+' 전자를 잃기 쉬워요. 이 조건에서는 '+A.name+'판이 '+B.name+' 이온에 전자를 주는 반응이 뚜렷하게 일어나지 않아요.')+'</p>');return}
+ dialog('전자와 이온을 함께 세어 보세요.','<h3>한 번 반응할 때</h3><div class="equation">산화　'+A.s+' → '+A.ion+' + 2e⁻<br>환원　'+n+B.ion+' + 2e⁻ → '+n+B.s+'</div><p>'+A.name+' 원자 1개가 내놓은 전자 2개를 '+B.name+' 이온 '+(r?'2개가 1개씩 나누어 ':'1개가 모두 ')+'받아요.</p><h3>전체 이온 수</h3><p>'+A.ion+' 1개가 생기고 '+B.ion+' '+(r?'2개가 사라지므로 전체 이온 수는 1개 줄어요.':'1개가 사라지므로 전체 이온 수는 그대로예요.')+' 질산 이온은 4개로 일정해요. 양이온의 전하 합은 +4e, 음이온의 전하 합은 −4e여서 용액은 전기적으로 중성이에요. 여기서 e는 기본 전하예요.</p>'+order)
+};
+
+
+function table(rows){
+ return '<table>'+rows.map((rr,i)=>'<tr>'+rr.map(v=>i?'<td>'+v+'</td>':'<th scope="col">'+v+'</th>').join('')+'</tr>').join('')+'</table>'
+}
+const missions=[
+ {title:'붉은 금속의 정체',sel:[0,1],name:'아연판과 구리 이온',obs:()=>macro('m0',0,1,1),note:'푸른색이 옅어지고 아연판에 붉은 갈색의 구리가 붙었어요. 용액에는 아연 이온이 생겼어요.',q:'이 반응에서 산화된 입자는 무엇일까요?',o:['Cu²⁺','Zn','NO₃⁻'],a:1,hint:'구리 이온은 전자를 받아 금속이 돼요. 그 전자를 내놓은 원자를 찾으세요.',why:'아연 원자는 전자 2개를 잃고 아연 이온이 되므로 산화돼요. 구리 이온은 그 전자를 받아 구리로 환원돼요.'},
+ {title:'구리 하나와 은 몇 개?',sel:[1,2],name:'반응 전 입자 모형',obs:()=>micro('m1',1,2,0),note:'구리판을 은 이온이 든 용액에 넣었어요. 구리 원자 1개가 Cu²⁺으로 변했어요.',q:'이때 새로 생긴 은 원자는 몇 개일까요?',o:['1개','4개','2개'],a:2,hint:'구리 원자 하나가 내놓는 전자는 2개예요. 은 이온 하나는 전자를 몇 개 받을까요?',why:'구리 원자가 내놓은 전자 2개를 Ag⁺ 2개가 한 개씩 받아요. 은 원자 2개가 금속판에 붙어요.'},
+ {title:'금속과 이온을 맞바꾸면?',sel:[1,0],name:'반응을 비교한 기록',obs:()=>table([['금속판','용액 속 금속 이온','관찰 결과'],['아연','Cu²⁺','구리 석출'],['구리','Zn²⁺','변화 없음']]),note:'같은 조건에서 두 실험을 진행했어요. 두 수용액에는 모두 질산 이온이 들어 있어요.',q:'구리판을 아연 이온 수용액에 넣었을 때 변화가 없는 까닭은 무엇일까요?',o:['아연이 구리보다 전자를 잃기 쉽다.','질산 이온이 전자를 모두 흡수한다.','수용액에 이온이 없다.'],a:0,hint:'첫 실험에서 구리 이온에 전자를 건네준 금속은 무엇인가요?',why:'아연은 구리보다 전자를 잃기 쉬워요. 이 조건에서 구리판을 아연 이온이 든 용액에 넣으면 뚜렷한 순반응이 일어나지 않아요.'},
+ {title:'이온 수와 전하의 합',sel:[1,2],name:'구리판과 은 이온의 반응',obs:()=>table([['입자','반응 전','한 번 반응 후'],['Ag⁺','4개','2개'],['Cu²⁺','0개','1개'],['NO₃⁻','4개','4개']]),note:'용액 속 이온을 센 자료예요. 양전하 합은 기본 전하를 단위로 나타내요.',q:'한 번 반응한 뒤 전체 이온 수와 양전하 합을 순서대로 고르면?',o:['8개, +4','7개, +4','7개, +3'],a:1,hint:'전체 이온 수에는 음이온도 들어가요. Cu²⁺ 한 개의 전하는 Ag⁺ 몇 개와 같을까요?',why:'전체 이온 수는 2 + 1 + 4 = 7개예요. 양전하 합은 2 × (+1) + 1 × (+2) = +4로 처음과 같아요.'},
+ {title:'색이 같아도 반응했을까?',sel:[0,2],name:'용액의 색을 비교한 기록',obs:()=>table([['금속판과 이온','반응 전','관찰 후'],['은판과 Cu²⁺','푸른색','푸른색'],['아연판과 Ag⁺','무색','무색']]),note:'두 용액의 색은 각각 처음과 같았어요. 금속의 표면에서 일어난 변화를 추리해 보세요.',q:'용액의 색이 바뀌지 않아도 금속이 석출되는 조합은?',o:['은판과 구리 이온','두 조합 모두','아연판과 은 이온'],a:2,hint:'세 금속 중 전자를 가장 쉽게 내놓는 금속을 먼저 찾으세요.',why:'아연이 산화되고 은 이온이 환원되어 아연판에 은이 붙어요. 은 이온과 아연 이온은 수용액에서 모두 무색이므로 색만으로 반응 여부를 판단할 수 없어요.'}
+];
+let m=0,answers=Array(5).fill(-1),finish=false;
+function complete(i){return answers[i]===missions[i].a}
+function mission(){
+ let n=missions.filter((q,i)=>complete(i)).length;
+ $('score').textContent=n+'/5';
+ if(finish){
+ $('quiz').innerHTML='<div class="card done"><h1>다섯 미션을 모두 해결했어요!</h1><p>5번에서 색이 같아도 반응했다고 판단한 근거를 짝에게 말해 보세요.</p>'+missions.map((d,i)=>'<article><b>'+(i+1)+'. '+d.title+'</b>'+d.why+'</article>').join('')+'<div class="links"><button id="retry">다시 풀기</button><button id="exp" class="primary">자유 실험</button></div></div>';
+ $('retry').onclick=()=>{m=0;answers.fill(-1);finish=false;mission();window.scrollTo(0,0)};$('exp').onclick=()=>tab('lab');return
+ }
+ const d=missions[m],v=answers[m],ok=complete(m);
+ const dots=missions.map((x,i)=>'<button data-j="'+i+'" aria-label="미션 '+(i+1)+(complete(i)?' 해결':'')+'" '+(m===i?'aria-current="step"':'')+' class="'+(complete(i)?'ok':'')+'">'+(complete(i)?'✓':i+1)+'</button>').join('');
+ const opts=d.o.map((s,i)=>'<button data-opt="'+i+'" class="'+(i===v?ok?'right':'wrong':'')+'" '+(ok?'disabled':'')+'><b>'+(i+1)+'</b>'+s+'</button>').join('');
+ $('quiz').innerHTML='<div class="miHead"><h1>미션 '+(m+1)+'　'+d.title+'</h1><div class="dots">'+dots+'</div></div><div class="grid2"><article class="evidence card"><h2>'+d.name+'</h2><p>'+d.note+'</p>'+d.obs()+'</article><article class="question card"><h2>'+d.q+'</h2><div class="answers">'+opts+'</div><div role="status" class="feedback '+(ok?'yes':v!==-1?'no':'')+'">'+(ok?'<b>맞았어요!</b>'+d.why:v!==-1?'<b>힌트</b>'+d.hint:'첫 답을 활동지에 표시한 다음 화면에서 선택하세요.')+'</div><div class="links"><button id="exp">실험으로 확인</button>'+(ok?'<button class="primary" id="next">'+(n===5?'탐구 마무리':'다음 미션')+'</button>':'')+'</div></article></div><p class="fine">이 자료는 수업용 모형이에요. 새로고침하면 미션 기록이 지워져요.</p>';
+ document.querySelectorAll('[data-j]').forEach((btn,i)=>btn.onclick=()=>{m=i;mission()});
+ document.querySelectorAll('[data-opt]').forEach((btn,i)=>btn.onclick=()=>{answers[m]=i;mission();const x=document.querySelector('.feedback');if(x.getBoundingClientRect().bottom>innerHeight)x.scrollIntoView({block:'nearest'});let f=$('next')||document.querySelector('[data-opt="'+i+'"]');if(f)f.focus({preventScroll:true})});
+ $('exp').onclick=()=>{[a,b]=d.sel;reset();tab('lab')};
+ if(ok)$('next').onclick=()=>{if(n===5)finish=true;else do{m=(m+1)%5}while(complete(m));mission();window.scrollTo(0,0)}
+}
+function tab(key){
+ if(playing)reset();mode=key;
+ for(let [id,k] of [['tabLab','lab'],['tabQuiz','quiz']]){
+  $(k).hidden=key!==k;if(k===key)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')
+ }
+ if(key==='quiz')mission();window.scrollTo(0,0)
+}
+$('tabLab').onclick=()=>tab('lab');$('tabQuiz').onclick=()=>tab('quiz');update();
+</script></body></html>
