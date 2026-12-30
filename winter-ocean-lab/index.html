@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>3D 해양 탐구실 · 엘니뇨와 해수 대순환</title><meta name="theme-color" content="#071e34"><link rel="icon" href="data:,"><style>/*CSS*/</style></head>
+<body>
+<header><div class="wrap topbar">
+<h1><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12bcb8"/><stop offset="1" stop-color="#075189"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#sea)"/><path fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" d="M9 24Q15 18 24 23T39 22M12 31Q17 27 24 31T36 30M14 15Q19 11 24 15T34 15"/></svg>해양 탐구실 <b>3D</b></h1>
+<nav aria-label="실험 선택"><button data-mode="enso"><span>01</span>엘니뇨·라니냐</button><button data-mode="surface"><span>02</span>표층 순환</button><button data-mode="deep"><span>03</span>심층 순환</button></nav>
+<div class="actions"><button id="help" aria-label="사용법과 출처"><i data-icon="help"></i><span>사용법</span></button><button id="qr"><i data-icon="qr"></i>QR</button></div></div></header>
+<main class="wrap">
+<section class="stage" id="stage" aria-label="3차원 해양 관찰">
+<div class="stageHead"><div><div class="eyebrow" id="sceneId">해양 탐구</div><h2 id="sceneTitle">적도 태평양</h2></div><button id="expand" aria-label="화면 확대" title="화면 확대"><i data-icon="expand"></i></button></div>
+<div id="viewport" tabindex="0" role="application" aria-label="드래그 또는 화살표 키로 회전, 두 손가락이나 더하기와 빼기 키로 확대 축소"><canvas id="canvas"></canvas><div id="markers"></div></div>
+<div class="stageFoot"><div id="legend"></div>
+<div class="toolbar"><div><button id="play" title="애니메이션 멈춤"></button><button id="labels"><i data-icon="tag"></i>명칭</button></div>
+<span id="hint">드래그로 회전 · 두 손가락으로 확대</span>
+<div><button id="minus" title="축소" aria-label="축소"><i data-icon="minus"></i></button><button id="plus" title="확대" aria-label="확대"><i data-icon="plus"></i></button><button id="home" aria-label="처음 시점" title="처음 시점"><i data-icon="home"></i></button></div></div></div>
+</section>
+<aside><div id="panel"></div><button class="startQuiz" id="quiz"><i data-icon="quiz"></i><span>탐구 문제 풀기</span><small>2문항</small><i data-icon="right"></i></button></aside>
+</main>
+<footer class="wrap"><p id="caution"></p><button id="reset"><i data-icon="reset"></i>실험 초기화</button></footer>
+<dialog aria-labelledby="dialogTitle" id="modal"><div class="dHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기"><i data-icon="x"></i></button></div><div id="inner"></div></dialog>
+<script>/*JS*/</script></body></html>
