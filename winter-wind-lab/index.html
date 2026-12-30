@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102f49">
+<title>대기 대순환 실험실 · 목요일 통합과학 2</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f49;--teal:#00766b;--pale:#dff5ef;--secondary:#486478;--rule:#cadbe5;--blue:#215a9c;--rust:#a34413}
+body{margin:0;font:16px/1.5 "Noto Sans CJK KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#eff5f9;letter-spacing:-.02em;word-break:keep-all}
+h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:-.045em}h2{font-size:clamp(21px,2.2vw,29px);letter-spacing:-.045em}h3{font-size:20px}a{color:var(--blue);overflow-wrap:anywhere}button,a,summary{touch-action:manipulation;cursor:pointer}
+button{min-height:44px;min-width:44px;padding:7px 17px;color:var(--ink);background:white;border:1px solid var(--rule);border-radius:9px;font:inherit;font-weight:700;letter-spacing:-.035em;transition:background .14s,border-color .14s}
+button:hover{background:#e9f5f6;border-color:var(--teal)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #da8213;outline-offset:3px}
+button[aria-pressed=true],button.primary{color:white;background:var(--teal);border-color:var(--teal)}
+button.primary:hover{background:#005a51}button:disabled{cursor:default}
+header{background:var(--ink);color:#fff}
+.wrap{width:min(1140px,95%);margin:auto}
+.flex,.row,.group,.heading,nav{display:flex;align-items:center;gap:10px}.row,.heading{justify-content:space-between}.row{flex-wrap:wrap}
+header .row{min-height:65px;gap:6px}header button{background:#203f57;border:1px solid #507084;color:white;font-size:15px}header button:hover{background:#33546b;border-color:#b6e0e5}
+.brand{gap:12px}.brand svg{width:43px;height:43px}.brand small{font-weight:500;color:#c3e6e9;font-size:14px;padding-left:14px;border-left:1px solid #678598}
+nav{justify-content:center;gap:10px;padding:13px 0}
+nav button{flex:1;font-size:18px;min-height:48px;border-color:#c5d6df}
+nav button[aria-pressed=true]{background:#123c58;border-color:#123c58}
+nav span{font-size:.78em;margin-right:10px;color:#537189;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true] span{color:#89e6ce}
+main{background:white;border:1px solid #d6e3eb;border-radius:16px;box-shadow:0 7px 28px #173f5310;padding:17px 23px 19px}
+.group{gap:6px}.group button{font-size:16px;min-width:65px}
+.heading{margin-bottom:13px;flex-wrap:wrap;gap:8px}
+.small{font-size:14px;color:var(--secondary)}
+.tools{margin-bottom:15px;gap:8px}
+#motion{color:var(--teal);border-color:#9bcac2;min-width:99px}
+#motion span{display:inline-block;min-width:17px;margin-right:6px;font-size:14px}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+#cross{width:100%;cursor:pointer;border:1px solid #d5e3ec;border-radius:12px;overflow:hidden}
+#key{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center;gap:8px;text-align:center}
+#key div{border-left:1px solid var(--rule)}#key strong{display:block;color:var(--ink);font-size:23px}#key b{display:block;font-size:24px}#key span{display:block;font-size:14px;color:var(--secondary)}
+.up{color:var(--rust)}.down{color:var(--blue)}
+.reason{margin:13px auto 0;text-align:center;font-weight:500;color:#254d61;font-size:17px}
+footer{padding:13px 2px 20px;font-size:14px;color:var(--secondary);text-align:center}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:24px;align-items:center}
+.map{overflow:hidden;border-radius:12px;background:#e8f2f8}
+.map svg{max-height:410px;width:100%}
+.notes p{margin:6px 0 10px}.notes h3{font-size:24px}.notes h3 em{font-style:normal;color:var(--teal)}
+.notes .result{padding:12px 16px;margin:13px 0;background:#e7f7f4;border-radius:10px}
+.notes .result b{font-size:clamp(21px,2.1vw,29px);line-height:1.4;color:#00695f}.notes .result p{margin:6px 0 0}
+.mode{font-weight:bold;color:var(--teal)}
+dialog{max-width:min(94%,820px);width:820px;max-height:94dvh;border:0;border-radius:18px;color:var(--ink);padding:20px 26px;box-shadow:0 18px 90px #092d4f42}
+dialog::backdrop{background:#081c2fb3}dialog p{margin:12px 0;font-size:17px}
+dialog .center{text-align:center}dialog img{width:min(90%,310px,44vh);display:block;margin:0 auto}
+dialog label{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:6px}
+input[type=range]{flex:1;min-width:105px;height:38px;accent-color:var(--teal)}
+output{font-size:18px;color:var(--teal);font-weight:700}
+.missions{max-width:880px;margin:6px auto 14px;min-height:390px}
+.track{display:flex;gap:7px;margin:14px 0 20px}.track span{flex:1;height:7px;background:#e2ecf1;border-radius:8px}.track .now{background:#5fcabb}.track .done{background:var(--teal)}
+#question{font-size:clamp(21px,2.2vw,29px);margin-top:6px}
+.opts{margin-top:18px;display:grid;gap:10px}.opts button{text-align:left;width:100%;font-size:19px;min-height:56px;padding:10px 22px}
+.opts button.miss{border-color:#c17630;color:#8a3f0a;background:#fff5e7}
+.opts button.hit{border-color:#208975;color:#005546;background:#ddf6ef}
+.opts button:disabled:not(.hit):not(.miss){background:#f6f8fa;color:#546b78}
+.feed{margin:18px 0 0;font-size:17px}.feed b{color:var(--teal)}.feed .feedback{flex:1 1 280px}.feed .hint{color:#914514}
+#score{color:var(--teal);font-size:25px;font-weight:bold}.recap{margin:20px 0}.recap div{display:flex;align-items:center;gap:15px;min-height:48px;border-bottom:1px solid var(--rule);padding:10px 0}
+.recap span{min-width:108px;font-weight:700;color:var(--secondary)}
+@media(max-height:780px) and (min-width:900px){
+header .row{min-height:57px}nav{padding:9px 0}nav button{min-height:44px}main{padding-top:13px;padding-bottom:13px}.heading,.tools{margin-bottom:10px}#cross svg{max-height:303px;width:100%}.map svg{max-height:366px}#key{margin-top:9px;padding-top:9px}.reason{margin-top:8px}footer{padding:8px 0}}
+@media(max-width:950px){.tools button,.group button{padding:7px 12px;min-width:55px}.grid{gap:16px}.notes h3{font-size:21px}.brand small{display:none}.reason{font-size:16px}main{padding:16px}.map{align-self:center}.notes p{margin:4px 0 6px}}
+@media(max-width:745px){
+.wrap{width:96%}header .row{min-height:57px}.brand{gap:6px}.brand svg{width:32px;height:32px}h1{font-size:19px}header button{padding:5px 9px;font-size:14px}
+nav{gap:5px;padding:8px 0}nav button{font-size:16px;padding:6px 2px}nav span{display:none}
+main{padding:12px}.heading,.tools{gap:9px;margin-bottom:10px}.group{gap:5px}.group button{font-size:15px;padding:6px 10px;min-width:51px}.small{font-size:13px}
+.grid{grid-template-columns:1fr;gap:12px}.map svg{max-height:320px}#key strong,#key b{font-size:19px}#key span{font-size:13px}.reason{font-size:15px;text-align:left}#key{gap:3px;padding-top:10px;margin-top:10px}.notes .result{margin:8px 0}.notes .result p{font-size:15px}
+.opts button{padding:10px;font-size:17px}.feed{font-size:16px}.feed button{width:100%}dialog{padding:16px}.missions{margin:0 0 10px}.recap div{font-size:15px;align-items:start;gap:7px}.recap span{min-width:89px}footer{font-size:13px}.flex{gap:6px}}
+@media(max-width:530px){.heading h2{width:100%}#north,#south{flex:1}.heading .group{width:100%}.tools .group:first-child{flex:auto}.tools .group button{flex:1}.tools #motion{min-width:68px;padding:5px 7px;font-size:14px}.tools #motion span{margin:0}
+#cross{border:none}#cross svg{width:100%}.notes p{font-size:15px}.brand svg{display:none}
+.tools .modes{width:100%}.modes #turn{flex:1.4}
+#key{grid-template-columns:1fr 1fr 1fr}#key div:first-of-type{border:0}#key strong{grid-column:1/-1;color:var(--teal);font-size:17px;margin-bottom:4px}
+#energy{font-size:0}#energy:after{content:'에너지';font-size:14px}
+dialog h2{font-size:19px}dialog p{font-size:15px}.small{line-height:1.45}.opts{gap:7px}
+}
+@media(max-width:370px){h1{font-size:17px}.group button{padding:4px 7px;min-width:41px}nav button{font-size:15px}.tools .group{gap:4px}#motion span{display:none}main{padding:9px}.opts button{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="flex brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#83e5d2" stroke-width="3.2" stroke-linecap="round"><path d="M4 15 H22 a5 5 0 1 0 -5 -5"/><path d="M4 22 H34 a5 5 0 1 0 -5 -5"/><path d="M9 29 H26 a5 5 0 1 1 -5 5"/></g></svg><h1>대기 대순환 실험실</h1><small>목요일　통합과학 2</small></div>
+<div class="flex"><button id="energy" aria-label="에너지 수지">에너지 수지</button><button id="qr">QR</button></div></div></header>
+<div class="wrap">
+<nav aria-label="탐구 화면"><button id="sectionTab"><span>01</span>순환 단면</button><button id="windTab"><span>02</span>지표 바람</button><button id="quizTab"><span>03</span>추리 미션</button></nav>
+<main id="main"></main>
+<footer>지구의 연평균 경향을 단순화한 모형이야. 실제 바람과 강수는 계절, 지형, 육지와 바다의 차이에 따라 달라져.</footer>
+</div>
+<dialog id="modal" aria-labelledby="modTitle"><div class="row"><h2 id="modTitle"></h2><button id="close">닫기</button></div><div id="info"></div></dialog>
+<template id="qrBody"><div class="center"><img src="data:image/png;base64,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" alt="대기 대순환 실험실 접속 QR 코드"><a href="https://wind-lab-kr-2027.onrender.com/">https://wind-lab-kr-2027.onrender.com/</a><p>이름이나 로그인 없이 바로 실험할 수 있어.</p><a href="https://wind-lab-kr-2027.onrender.com/wind-lab.zip" download>오프라인 실험실과 QR 저장하기</a></div></template>
+<script>
+const ink='#102f49',teal='#00766b',copper='#a44a14',blue='#215a9c',rust='#bf5425';
+const bandNames=['무역풍','편서풍','극동풍'],cellNames=['해들리 순환','페렐 순환','극 순환'];
+function svg(v,title,w=1120,h=340){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+title+'" font-family="Noto Sans CJK KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif"><title>'+title+'</title>'+v+'</svg>'}
+function label(x,y,t,n,c=ink,b=700){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+n+'" font-weight="'+b+'" fill="'+c+'">'+t+'</text>'}
+function line(x,y,X,Y,c,w,d=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function arrow(x,y,X,Y,c,w=7,s=20){
+ let a=Math.atan2(Y-y,X-x)*180/Math.PI,L=Math.hypot(Y-y,X-x);
+ return '<g transform="translate('+x+' '+y+') rotate('+a+')">'+line(0,0,L-s*.74,0,c,w)+'<path d="M'+L+' 0 l-'+s+' '+s*.56+' v-'+s*1.12+' Z" fill="'+c+'"/></g>'
+}
+function sky(w=1120,h=340){return '<defs><linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dceefa"/><stop offset="1" stop-color="#f8fcff"/></linearGradient></defs><rect width="'+w+'" height="'+h+'" fill="url(#air)"/>'}
+function flowing(d,c,run,dur=7){return run?Array.from({length:6},(_,i)=>'<circle r="6.1" fill="'+c+'" stroke="white" stroke-width="1.6"><animateMotion dur="'+dur+'s" repeatCount="indefinite" begin="-'+dur*i/6+'s" path="'+d+'"/></circle>').join(''):''}
+function cells(sel=-1,north=true,run=false){
+ let f='<rect width="1120" height="340" fill="white"/>'+sky(1120,253),lat=north?'북위 ':'남위 ';
+ for(let i=0;i<4;i++){
+ let x=83+318*i,up=i%2===0,c=up?rust:blue;
+ if(sel===i)f+='<rect x="'+(x-72)+'" width="144" height="338" fill="'+(up?'#fff0d9':'#d2e6fb')+'"/>';
+ f+=line(x,0,x,256,'#9eb6c8',2,'6 7')+label(x,34,up?'상승':'하강',26,c)+label(x,285,up?'저압':'고압',26,c)+label(x,326,i===0?'적도 0°':lat+30*i+'°',25,ink)
+ }
+ f+=line(0,251,1120,251,'#7296a7',3);
+ for(let i=0;i<3;i++){
+ let x=83+318*i,m=x+159,c=[teal,'#48529a','#1b648c'][i],r=i===1?-1:1;
+ let path='M-144 0 Q-144 -85 -66 -85 H66 Q144 -85 144 0 Q144 85 66 85 H-66 Q-144 85 -144 0 Z';
+ f+='<g transform="translate('+m+' 145) scale('+r+' 1)"><path d="'+path+'" stroke="'+c+'" stroke-width="5" fill="none"/>'+arrow(-16,-85,19,-85,c,5,21)+arrow(16,85,-19,85,c,5,21)+arrow(-144,14,-144,-12,rust,6,21)+arrow(144,-14,144,12,blue,6,21)+flowing(path,c,run)+'</g>';
+ f+=label(m,157,cellNames[i],30,c)
+ }
+ return svg(f,'적도에서 극까지. 0도와 60도 부근 상승, 30도와 90도 부근 하강. 지표에서는 적도 쪽, 극 쪽, 적도 쪽 순서로 이동.')
+}
+function balance(){
+ let a=sky();
+ for(let i=0;i<2;i++){
+ let x=i?890:230;
+ a+=label(x,44,i?'고위도':'저위도',31)+label(x-104,90,'태양 복사 흡수',24,copper)+label(x+104,90,'지구 복사 방출',24,blue);
+ a+=arrow(x-104,110,x-104,222,'#dc7a24',i?16:32,28)+arrow(x+104,222,x+104,110,'#396da9',i?22:25,28);
+ a+=line(x-198,228,x+198,228,'#8bb1bb',4)+label(x,276,i?'150 − 210 = −60':'300 − 240 = +60',32,i?blue:copper)+label(x,318,i?'에너지 부족':'에너지 잉여',24,i?blue:copper);
+ }
+ a+=label(560,110,'대기와 해양',24,teal)+arrow(432,161,688,161,teal,12,31)+label(560,219,'에너지 수송',24,teal)+label(560,318,'단위  W/m²',21,ink,500);
+ return svg(a,'같은 면적의 두 가상 지역. 저위도에서 고위도로 순에너지 수송.')
+}
+function rain(){
+ let f=sky(),cl='#ecf7fd';f+=line(560,25,560,315,'#abc1d2',2);
+ f+=label(274,50,'A   적도 부근',32)+label(842,50,'B   북위 30° 부근',32);
+ f+=arrow(113,236,113,80,rust,14,32)+label(113,282,'상승',29,copper)+arrow(670,80,670,236,blue,14,32)+label(670,282,'하강',29,blue);
+ f+='<path d="M244 176 C182 176 179 106 241 104 C270 49 340 60 358 109 C430 87 455 175 395 176 Z" stroke="#5182a0" stroke-width="4" fill="white"/>';
+ for(let i=0;i<5;i++)f+=line(248+i*36,190,235+i*36,217,blue,6);
+ f+=dot(885,146,48,'#f7be47');for(let i=0;i<12;i++){let a=i*Math.PI/6,u=Math.cos(a),v=Math.sin(a);f+=line(885+u*59,146+v*59,885+u*79,146+v*79,'#df9322',6)}
+ f+=label(345,270,'팽창하며 냉각',27)+label(345,312,'응결과 강수에 유리',25,teal)+label(891,270,'압축되며 가열',27)+label(891,312,'상대 습도 감소',25,copper);
+ return svg(f,'공기가 상승하면 팽창하고 냉각되어 충분히 습할 때 응결하기 쉽다. 하강하면 압축되고 가열된다.')
+}
+function windData(northern,i,turn=true){
+ const x=turn?(i===1?1:-1):0,y=(northern?1:-1)*(i===1?-1:1);
+ const src=(y>0?'북':'남')+(x>0?'서':x<0?'동':''),dst=(y>0?'남':'북')+(x>0?'동':x<0?'서':'');
+ return {x,y,src,dst,wind:src+'풍',name:bandNames[i],cell:cellNames[i],glyph:x?(x>0?(y>0?'↘':'↗'):(y>0?'↙':'↖')):(y>0?'↓':'↑')}
+}
+function winds(){
+ let f=sky();f+=label(90,53,'북 ↑',26,ink)+label(90,157,'북반구',27)+label(90,283,'남반구',27);
+ f+=line(20,203,1100,203,'#93adc2',2)+line(160,15,160,322,'#93adc2',2)
+ for(let i=0;i<3;i++){
+ let x=319+310*i,c=[teal,'#48529a','#1b648c'][i];if(i)f+=line(x-155,22,x-155,316,'#b5ccdc',2)
+ f+=label(x,52,(15+30*i)+'°  '+bandNames[i],29,c);
+ for(let j=0;j<2;j++){
+ let y=139+j*125,w=windData(!j,i),cx=x-70;
+ f+=line(cx-46,y,cx+46,y,'#99b7c6',2)+line(cx,y-46,cx,y+46,'#99b7c6',2)+arrow(cx-w.x*32,y-w.y*32,cx+w.x*32,y+w.y*32,c,8,22)+label(x+53,y+10,w.wind,28)
+ }}
+ return svg(f,'북위 15도와 75도 북동풍, 북위 45도 남서풍, 남위 15도와 75도 남동풍, 남위 45도 북서풍. 화살표는 바람이 향하는 쪽.')
+}
+const el=id=>document.getElementById(id),main=el('main');
+let screen=0,north=true,lat=0,band=0,turn=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press=(id,t,on,extra='')=>'<button '+(id?'id="'+id+'" ':'')+extra+' aria-pressed="'+on+'">'+t+'</button>';
+const prefix=()=>north?'북위 ':'남위 ';
+const loc=n=>n===0?'적도 0°':prefix()+n+'°';
+function header(t){return '<div class="heading"><h2>'+t+'</h2><div class="group" role="group" aria-label="반구">'+press('north','북반구',north)+press('south','남반구',!north)+'</div></div>'}
+function pick(vals,attr,s){return '<div class="group" role="group" aria-label="위도">'+vals.map((n,i)=>press('',n+'°',i===s,'data-'+attr+'="'+n+'"')).join('')+'</div>'}
+function section(){
+ let up=lat%2===0,name=loc(30*lat),msg=[
+ '적도 부근에 모인 습한 공기가 상승하면서 팽창하고 식어. 포화되면 수증기가 응결해 구름이 생기기 쉬워.',
+ '공기가 내려오며 압축되고 따뜻해져. 상대 습도가 낮아져서 구름이 생기기 어려워.',
+ '편서풍과 극동풍이 만나는 곳이야. 공기가 모여 상승하고 식으면서 30°나 90° 부근보다 강수에 유리해.',
+ '극 부근은 공기가 차고 수증기가 적어. 하강하는 공기는 압축되며 따뜻해져서 구름이 생기기 어려워.'
+ ][lat];
+ return header('어느 위도에서 공기가 올라갈까?')+'<div class="row tools">'+pick([0,30,60,90],'lat',lat)+'<div class="small">왼쪽은 적도, 오른쪽은 '+(north?'북극':'남극')+'이야. 위쪽은 상공이야.</div><button id="motion"><span aria-hidden="true">'+(playing?'Ⅱ':'▶')+'</span>'+(playing?'멈춤':'재생')+'</button></div><div id="cross">'+cells(lat,north,playing)+'</div>'+
+ '<div aria-live="polite"><div id="key" class="'+(up?'up':'down')+'"><strong>'+name+' 부근</strong><div><span>공기의 연직 운동</span><b>'+(up?'상승':'하강')+'</b></div><div><span>지표 기압</span><b>'+(up?'저압':'고압')+'</b></div><div><span>강수 경향</span><b>'+(up?'많음':'적음')+'</b></div></div><p class="reason">'+msg+'</p></div>'
+}
+function windMap(w){
+ const cx=270,cy=202,highTop=w.y>0,lo=band*30,hi=lo+30;
+ let a=sky(540,404);
+ for(let x=70;x<540;x+=100)a+=line(x,48,x,356,'#d4e5ed',1.6);
+ for(let i=0;i<2;i++){
+ const n=(north===!i)?hi:lo,h=highTop===!i,y=i?373:31,c=h?blue:rust;
+ a+=label(cx,y+8,loc(n)+' 부근   '+(h?'고압대':'저압대'),22,c);
+ a+=line(10,i?349:55,530,i?349:55,c,2,'9 7')
+ }
+ a+=dot(cx,cy,112,'#ffffff')+dot(cx,cy,109,'#fafdff');
+ a+=line(cx-110,cy,cx+110,cy,'#8eaabb',1.7,'5 4')+line(cx,cy-110,cx,cy+110,'#8eaabb',1.7,'5 4');
+ a+=label(cx,83,'북',22)+label(cx,338,'남',22)+label(135,210,'서',22)+label(405,210,'동',22);
+ if(turn)a+=arrow(cx,cy-w.y*92,cx,cy+w.y*92,'#a5b9c8',6,19);
+ const dx=turn?69*w.x:0,dy=(turn?69:98)*w.y;
+ a+=arrow(cx-dx,cy-dy,cx+dx,cy+dy,turn?teal:blue,12,26)+dot(cx-dx,cy-dy,8,turn?teal:blue);
+ if(turn){
+ a+=label(cx-w.x*131,cy-w.y*81+8,w.src,21,teal)+label(cx+w.x*131,cy+w.y*81+8,w.dst,21,teal)
+ }
+ return svg(a,turn?w.wind+'이 '+w.dst+'쪽으로 진행한다.':'고압에서 저압 쪽으로 작용하는 힘은 '+w.dst+'쪽.',540,404)
+}
+function surface(){
+ let base=windData(north,band,false),w=windData(north,band,turn),x1=band*30+(band===1?0:30),x2=(band*30+band*30+30)-x1;
+ let explain='<h3>'+loc(15+band*30)+'　<em>'+w.cell+'</em></h3><p>'+loc(x1)+'의 고압대에서 '+loc(x2)+'의 저압대 쪽으로 힘이 작용해.</p>';
+ if(turn)explain+='<div class="result"><b>'+w.src+' '+w.glyph+' '+w.dst+'　'+w.wind+'</b><p>'+w.src+'쪽에서 불어와 '+w.dst+'쪽으로 가는 <strong>'+w.name+'</strong>이야.</p></div><p>'+base.dst+'쪽을 바라보고 서 봐. '+(north?'북반구에서는 오른쪽':'남반구에서는 왼쪽')+'인 '+(w.x>0?'동':'서')+'쪽으로 휘어.</p><p class="small">회색 화살표는 기압 차에 따른 힘, 초록색 화살표는 지표풍이야. 바람의 이름은 불어오는 쪽으로 정해.</p>';
+ else explain+='<div class="result"><b>'+base.glyph+' '+base.dst+'쪽</b><p>같은 기압 배치에서 기압 차에 따른 힘의 방향만 표시했어.</p></div><p>이 방향을 바라본다고 생각해 봐. 내 '+(north?'오른':'왼')+'손이 어느 쪽을 향할까?</p><p class="small">활동지에 첫 화살표를 그린 뒤 ‘전향 효과 포함’을 눌러 봐.</p>';
+ return header('바람은 어디에서 불어와 어디로 갈까?')+'<div class="row tools">'+pick([15,45,75],'band',band)+'<div class="group modes" role="group" aria-label="바람에 작용하는 효과">'+press('only','기압 차만',!turn)+press('turn','전향 효과 포함',turn)+'</div></div><div class="grid"><div class="map">'+windMap(w)+'</div><div class="notes" aria-live="polite">'+explain+'</div></div><p class="reason">지도 위쪽은 항상 북쪽, 오른쪽은 동쪽이야. 화살표는 대표 방향을 나타내.</p>'
+}
+const questions=[
+ ['흡수한 태양 복사가 280 W/m², 방출한 지구 복사가 230 W/m²야. 순복사는 얼마일까?',['−50 W/m²','+50 W/m²','+510 W/m²'],1,'들어와 흡수된 양에서 우주로 나간 양을 빼 봐.','280 − 230 = +50 W/m²이므로 에너지가 남아.'],
+ ['북위 30° 부근에 건조한 지역이 많은 이유는 무엇일까?',['공기가 상승하며 냉각된다.','공기가 하강하며 냉각된다.','공기가 하강하며 가열된다.'],2,'하강하는 공기 덩어리는 주위 기압이 높아지면서 압축돼.','하강한 공기는 압축되며 따뜻해져. 상대 습도가 낮아져 구름이 생기기 어려워.'],
+ ['북위 15°에서 지표풍은 어느 쪽으로 진행할까?',['남서쪽','북동쪽','남동쪽'],0,'적도 쪽인 남쪽을 바라보고 오른손을 들어 봐. 화살표의 끝을 찾는 문제야.','북동쪽에서 불어오는 무역풍의 진행 방향은 남서쪽이야.'],
+ ['북위 45°와 남위 45°의 지표풍에는 어떤 공통점이 있을까?',['둘 다 적도 쪽으로 분다.','둘 다 동쪽으로 향하는 성분이 있다.','둘 다 북쪽으로 향하는 성분이 있다.'],1,'지표 바람에서 45°를 고르고 반구를 바꿔 봐. 두 화살표를 동서, 남북으로 나눠 생각해 봐.','북위 45°는 북동쪽, 남위 45°는 남동쪽으로 진행해. 둘 다 서쪽에서 불어오는 편서풍이야.'],
+ ['위도 30°와 60° 사이에서 지표를 따라 극 쪽으로 부는 바람은 어떤 순환에 속할까?',['극 순환','해들리 순환','페렐 순환'],2,'순환 단면에서 지표의 화살표가 오른쪽을 가리키는 순환을 찾아 봐.','두 반구 모두 페렐 순환에서 지표 바람이 30° 부근에서 60° 부근으로 불어.']
+];
+let q=0,attempts=[],chosen=-1;
+function missions(){
+ let circ='①②③',at=questions[q],first=attempts.filter((v,i)=>v===questions[i][2]).length;
+ let track='<div class="track">'+questions.map((a,i)=>'<span class="'+(i<q?'done':i===q?'now':'')+'"></span>').join('')+'</div>';
+ if(q===5)return '<section class="missions"><h2>다섯 미션을 모두 풀었어!</h2>'+track+'<p id="score">처음에 맞힌 문제　'+first+' / 5</p><div class="recap">'+questions.map((a,i)=>'<div><span>'+(i+1)+'번　'+circ[attempts[i]]+(attempts[i]===a[2]?' ✓':' → '+circ[a[2]])+'</span>'+a[4]+'</div>').join('')+'</div><div class="row"><p>짝에게 남위 45°에서 바람이 휘는 까닭을 설명해 보자.</p><button class="primary" id="retry">다시 풀기</button></div></section>';
+ let ok=chosen===at[2],tried=chosen>=0;
+ return '<section class="missions"><div class="row"><h3 class="mode">추리 미션　'+(q+1)+' / 5</h3><p class="small">먼저 활동지에 첫 답을 표시해.</p></div>'+track+'<h2 id="question">'+at[0]+'</h2><div class="opts">'+at[1].map((option,i)=>'<button data-opt="'+i+'" class="'+(i===chosen?(ok?'hit':'miss'):'')+'" '+(ok?'disabled':'')+'>'+circ[i]+'　'+option+'</button>').join('')+'</div><div class="row feed" aria-live="polite">'+(tried?'<div class="feedback"><b class="'+(ok?'':'hint')+'">'+(ok?'정답이야!':'힌트　다시 골라 봐.')+'</b>　'+at[ok?4:3]+'</div>'+(ok?'<button id="next" class="primary">'+(q===4?'결과 보기':'다음 문제')+'</button>':''):'<p class="small">다른 화면에서 단서를 찾아도 풀이 기록은 유지돼.</p>')+'</div></section>'
+}
+function draw(){
+ let focus=document.activeElement,sel=focus&&main.contains(focus)?(focus.id?'#'+focus.id:['opt','lat','band'].map(k=>focus.hasAttribute('data-'+k)?'[data-'+k+'="'+focus.dataset[k]+'"]':'').join('')):'';
+ ['sectionTab','windTab','quizTab'].forEach((id,i)=>el(id).setAttribute('aria-pressed',screen===i));
+ main.innerHTML=[section,surface,missions][screen]();
+ if(sel)main.querySelector(sel)?.focus({preventScroll:true})
+}
+function popup(qr){
+ el('modTitle').textContent=qr?'실험실 접속하기':'에너지가 남을까, 부족할까?';
+ el('info').innerHTML=qr?el('qrBody').innerHTML:'<p>면적이 같은 두 가상 지역의 연평균 복사량이야. 대기권 상단에서 드나드는 에너지를 비교해 봐.</p>'+balance()+'<p><strong>한 지역의 순복사 계산하기</strong>　흡수량과 방출량을 바꿔 봐.</p><label>태양 복사 흡수<input type="range" min="100" max="350" step="5" value="300" id="sun"><span id="sunV"></span></label><label>지구 복사 방출<input type="range" min="100" max="350" step="5" value="240" id="earth"><span id="earthV"></span></label><p><output id="net" for="sun earth"></output></p><p class="small">위 그림의 수치는 예시야. 아래 두 값은 독립적으로 조절할 수 있어.</p>';
+ if(!qr){
+ const calc=()=>{let x=+el('sun').value,y=+el('earth').value;el('sunV').textContent=x+' W/m²';el('earthV').textContent=y+' W/m²';el('net').textContent='순복사　'+x+' − '+y+' = '+(x>y?'+':'')+(x-y)+' W/m²　'+(x===y?'균형':x>y?'에너지 잉여':'에너지 부족')};
+ el('sun').oninput=el('earth').oninput=calc;calc()
+ }
+ el('modal').showModal()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b){
+ const cross=e.target.closest('#cross');
+ if(cross){let d=cross.querySelector('svg').getBoundingClientRect(),w=Math.min(d.width,d.height*1120/340);lat=Math.max(0,Math.min(3,Math.round((((e.clientX-d.left-(d.width-w)/2)/w)*1120-83)/318)));draw()}return
+ }
+ switch(b.id){
+ case 'sectionTab':screen=0;break;
+ case 'windTab':screen=1;break;
+ case 'quizTab':screen=2;break;
+ case 'north':case 'south':north=b.id==='north';break;
+ case 'motion':playing=!playing;break;
+ case 'only':case 'turn':turn=b.id==='turn';break;
+ case 'qr':case 'energy':popup(b.id==='qr');return;
+ case 'close':el('modal').close();return;
+ case 'retry':q=0;attempts=[];chosen=-1;break;
+ case 'next':if(chosen===questions[q][2]){q++;chosen=-1}break;
+ default:if(b.hasAttribute('data-lat'))lat=+b.dataset.lat/30;
+ else if(b.hasAttribute('data-band'))band=(+b.dataset.band-15)/30;
+ else if(b.hasAttribute('data-opt')){chosen=+b.dataset.opt;if(attempts[q]===undefined)attempts[q]=chosen}
+ else return
+ }
+ draw();if(b.id==='next'||b.id==='retry')main.querySelector('[data-opt],#retry')?.focus({preventScroll:true});
+ if(b.hasAttribute('data-opt')&&el('next'))el('next').focus({preventScroll:true})
+});
+draw();
+</script>
+</body></html>
